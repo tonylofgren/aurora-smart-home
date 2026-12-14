@@ -8,6 +8,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.21.0] - 2026-12-14
+
+### Added
+
+- **Codex and Claude Code** — [Set up CLI or desktop](README.md#quick-start) and start Aurora from your own project directory.
+- **Home Assistant 2026.12.2** — [Double-press a remote to turn off a room’s lights](home-assistant/references/release-2026-12.md) while leaving the night light alone.
+- **ESPHome 2026.11.3** — [Run two sensors at different I2C speeds](esphome/references/release-2026-11.md) on one TCA9548A and check your ESP-IDF version before upgrading.
+- **Node-RED 5.0.10** — [Import a temperature conversion flow](node-red/templates/linkcall/README.md) that calls a reusable branch from a Function node.
+
 ### Changed
 
 - Simplified installation guide: one-command Claude Code installation with version requirements and an older-version fallback, a clear Codex path, and installation checks for both tools.

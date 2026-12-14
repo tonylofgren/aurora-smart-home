@@ -1,0 +1,14 @@
+alias: Turn off bedroom lights except the night light
+triggers:
+  - trigger: button.pressed
+    target:
+      entity_id: event.bedside_remote
+    options:
+      press_count: "2"
+actions:
+  - action: light.turn_off
+    target:
+      area_id: bedroom
+      exclude:
+        entity_id: light.night_light
+mode: single

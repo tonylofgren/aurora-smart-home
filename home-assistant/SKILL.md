@@ -288,6 +288,10 @@ When a request involves more than YAML configuration, hand it off to the right s
 - **`platform:` → `trigger:`** - Inside triggers, e.g. `trigger: state` replaces `platform: state`
 - Old syntax still works but is deprecated. Always use modern syntax.
 
+### Home Assistant 2026.11 and 2026.12
+
+For target exclusions, multi-press and hold triggers, read [the December guide](references/release-2026-12.md) alongside the older syntax snapshots.
+
 ### What's new in HA 2026.5 (released 2026-05-06)
 
 - **Radio Frequency (RF) integration** - sub-GHz RC device control via Broadlink RM4 Pro or ESPHome with CC1101 (~10 USD module). See `references/integrations-esphome.md` for the adoption flow and `../esphome/references/remote-rf-ir.md` for the firmware side.

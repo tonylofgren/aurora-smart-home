@@ -17,9 +17,10 @@ does not exist, and Aurora refuses, shows you why, and hands you the fix
 instead of code that fails silently.
 
 [![Claude Code](https://img.shields.io/badge/Claude_Code-Skills-7c3aed.svg)](https://docs.anthropic.com/en/docs/claude-code)
-[![Home Assistant](https://img.shields.io/badge/Home_Assistant-2024.x--2026.x-41BDF5.svg)](https://www.home-assistant.io/)
-[![ESPHome](https://img.shields.io/badge/ESPHome-2026.10.0-000000.svg)](https://esphome.io/)
-[![Version](https://img.shields.io/badge/Version-v1.20.0-success.svg)](CHANGELOG.md)
+[![Home Assistant](https://img.shields.io/badge/Home_Assistant-2026.12.2-41BDF5.svg)](https://www.home-assistant.io/)
+[![ESPHome](https://img.shields.io/badge/ESPHome-2026.11.3-000000.svg)](https://esphome.io/)
+[![Node-RED](https://img.shields.io/badge/Node--RED-5.0.10-8F0000.svg)](https://nodered.org/)
+[![Version](https://img.shields.io/badge/Version-v1.21.0-success.svg)](CHANGELOG.md)
 [![Validated](https://img.shields.io/badge/Validated-against_datasheets-success.svg)](aurora/references/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Support Nabu Casa](https://img.shields.io/badge/Support_HA-Nabu_Casa-3b8cd3.svg)](https://www.nabucasa.com)
@@ -108,18 +109,21 @@ Home Assistant automation, Python, or a Node-RED flow.
 
 ---
 
-## What's new: ESPHome 2026.10 and custom dashboards (v1.20.0, October 2026)
+## [Aurora v1.21.0](https://github.com/tonylofgren/aurora-smart-home/releases/tag/v1.21.0) · December 14, 2026
 
-- **ESPHome coverage through 2026.10.0:** upgrade guides for September and October, official references for every new component, and [32 reusable examples](esphome/assets/templates/2026-10/README.md).
-- **Encrypted OTA migration:** updated device templates, secret generators and step-by-step guidance for existing devices, including MQTT-only installations.
-- **Your own dashboard identity:** custom layouts, typography and themes, with a [responsive Editorial starter](ha-dashboard-design/assets/custom-editorial/README.md) that goes beyond Home Assistant's standard appearance.
+- **Codex and Claude Code** — [Set up CLI or desktop](#quick-start) and start Aurora from your own project directory.
+- **Home Assistant 2026.12.2** — [Double-press a remote to turn off a room’s lights](home-assistant/references/release-2026-12.md) while leaving the night light alone.
+- **ESPHome 2026.11.3** — [Run two sensors at different I2C speeds](esphome/references/release-2026-11.md) on one TCA9548A and check your ESP-IDF version before upgrading.
+- **Node-RED 5.0.10** — [Import a temperature conversion flow](node-red/templates/linkcall/README.md) that calls a reusable branch from a Function node.
 
-Earlier releases (ESPHome 2026.8.0, ESPHome 2026.7.0, XIAO boards, the recipe
-library, verified JLCPCB part numbers, fab-ready hardware delivery, and
-more): see [CHANGELOG.md](CHANGELOG.md).
+[See all releases and earlier examples](CHANGELOG.md)
 
 <details>
-<summary><strong>Previous release notes</strong> (v1.9.2 - v1.19.0)</summary>
+<summary><strong>Previous release notes</strong> (v1.9.2 - v1.20.0)</summary>
+
+## Aurora v1.20.0
+
+See the [ESPHome October examples](esphome/assets/templates/2026-10/README.md), [custom dashboard starter](ha-dashboard-design/assets/custom-editorial/README.md) and [changelog](CHANGELOG.md) for encrypted OTA migration guidance.
 
 ## What's new: OpenAI Codex support (v1.19.0, August 2026)
 
@@ -279,7 +283,7 @@ Full details, breaking changes, and copy-paste recipes: [`esphome/references/rel
 ## What is Aurora
 
 Aurora is a community plugin for [Claude Code](https://claude.com/claude-code)
-and the [OpenAI Codex CLI](https://developers.openai.com/codex). You install it
+and [OpenAI Codex](https://developers.openai.com/codex) in local CLI and desktop sessions. You install it
 once. After that, every smart home request you make ("build a temperature
 sensor on ESP32", "automate my lights at sunset", "publish this integration to
 HACS") is handed to a specialist agent that consults machine-readable board
@@ -328,8 +332,25 @@ computer; it is not a Home Assistant add-on.
 
 | Your tool | Start here |
 |-----------|------------|
-| Claude Code | [Install with one command](#install-for-claude-code) |
+| Claude Code CLI | [Install with one command](#install-for-claude-code) |
 | OpenAI Codex CLI | [Install with two commands](#install-for-openai-codex) |
+| Claude Code in Claude Desktop | [Local Code session](#desktop-setup) |
+| Codex in ChatGPT desktop | [Local marketplace](#desktop-setup) |
+
+### Desktop setup
+
+**[Codex in ChatGPT desktop](https://developers.openai.com/plugins/build/plugins)**
+
+1. Clone `https://github.com/tonylofgren/aurora-smart-home.git` and open the repository root as a local project in Codex.
+2. Open the Plugins Directory and select the local `aurora-smart-home` marketplace. Codex can read the included `.claude-plugin/marketplace.json`. Install `aurora` and start a new session in your smart home project.
+3. If the source is missing, restart the app with the clone open. You can also work directly in the clone using [AGENTS.md](AGENTS.md).
+
+**[Claude Code in Claude Desktop](https://code.claude.com/docs/en/desktop)**
+
+1. Start a local Code session. Use the Claude Code install command below to register Aurora.
+2. Click **+** and open **Plugins** or **Add plugins**. Check that Aurora is enabled and run `/aurora:aurora`. Local installations do not carry into cloud sessions. Desktop WSL sessions do not support plugins.
+
+**Check either client** by asking “Use Aurora to review a double-press automation for Home Assistant 2026.12 and a Node-RED 5 Function call. Name the reference files you used. Do not edit files.” Expect `release-2026-12.md` and `linkcall/README.md`. Organization policy can restrict custom marketplaces.
 
 ### Install for Claude Code
 

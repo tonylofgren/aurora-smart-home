@@ -7,7 +7,7 @@ Markdown, readable and usable from Codex too.
 
 ## How to use this repo from Codex
 
-There is no installer step. When a request touches one of the domains below,
+When working from a clone, no installation is needed. When a request touches one of the domains below,
 open the matching `SKILL.md` first: it is the entry point for that domain
 and links out to the detailed reference files (board/component data,
 official HA/ESPHome doc snapshots, recipes, troubleshooting guides). Treat
@@ -32,9 +32,9 @@ Read it when a request could plausibly belong to more than one domain above.
 
 This repo also ships Claude Code-specific plugin plumbing:
 `.claude-plugin/marketplace.json`, hooks, and the `/aurora:aurora` slash
-command. None of that applies to Codex; it is packaging for the Claude Code
-plugin marketplace, not part of the reference content. Codex should read the
-`SKILL.md` files directly as documentation, as described above.
+command. Codex can import the marketplace and adapt the command into a skill.
+In a clone, use the table above. In either case, follow the Codex branch
+in `aurora/SKILL.md` and use the domain files directly.
 
 ## Repo-wide conventions
 

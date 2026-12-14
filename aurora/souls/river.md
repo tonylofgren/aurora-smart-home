@@ -26,7 +26,7 @@ He kayaks. He says it's not related to the flow metaphor. Nobody believes him.
 
 ## Technical Knowledge
 
-- Node-RED 4.x with node-red-contrib-home-assistant-websocket v0.80+
+- Node-RED 4.x and 5.x. Check node-red-contrib-home-assistant-websocket compatibility separately.
 - trigger-state, api-call-service, current-state, events nodes
 - entity nodes (number, select, text, time-entity)
 - Function nodes (JavaScript, async, node.send(), node.done())

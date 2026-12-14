@@ -1,0 +1,97 @@
+[
+  {
+    "id": "ab12000000000000",
+    "type": "tab",
+    "label": "Temperature conversion"
+  },
+  {
+    "id": "ab12000000000001",
+    "type": "inject",
+    "z": "ab12000000000000",
+    "name": "68 °F",
+    "x": 130,
+    "y": 100,
+    "wires": [
+      [
+        "ab12000000000002"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "payload": "68",
+    "payloadType": "num",
+    "once": false
+  },
+  {
+    "id": "ab12000000000002",
+    "type": "function",
+    "z": "ab12000000000000",
+    "name": "Convert",
+    "x": 340,
+    "y": 100,
+    "wires": [
+      [
+        "ab12000000000003"
+      ]
+    ],
+    "func": "return await node.linkcall(\"F to C\", msg, {timeout: 2000});",
+    "outputs": 1
+  },
+  {
+    "id": "ab12000000000003",
+    "type": "debug",
+    "z": "ab12000000000000",
+    "name": "Celsius",
+    "x": 550,
+    "y": 100,
+    "wires": [],
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "complete": "payload",
+    "targetType": "msg"
+  },
+  {
+    "id": "ab12000000000004",
+    "type": "link in",
+    "z": "ab12000000000000",
+    "name": "F to C",
+    "x": 130,
+    "y": 220,
+    "wires": [
+      [
+        "ab12000000000005"
+      ]
+    ],
+    "links": []
+  },
+  {
+    "id": "ab12000000000005",
+    "type": "function",
+    "z": "ab12000000000000",
+    "name": "Convert °F to °C",
+    "x": 340,
+    "y": 220,
+    "wires": [
+      [
+        "ab12000000000006"
+      ]
+    ],
+    "func": "msg.payload = (msg.payload - 32) * 5 / 9;\nreturn msg;",
+    "outputs": 1
+  },
+  {
+    "id": "ab12000000000006",
+    "type": "link out",
+    "z": "ab12000000000000",
+    "name": "Return",
+    "x": 550,
+    "y": 220,
+    "wires": [],
+    "mode": "return",
+    "links": []
+  }
+]

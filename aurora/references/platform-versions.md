@@ -1,6 +1,14 @@
 # Current Platform Versions
 
-## Home Assistant 2026.7 (released 2026-07-01, current patch 2026.7.1 from 2026-07-03)
+## Home Assistant 2026.12.2
+
+Route remote gestures and target exclusions to Sage. Check event support before using multi-press or hold triggers. See [December guidance](../../home-assistant/references/release-2026-12.md).
+
+## Node-RED 5.0.10
+
+Route to River. Check Node.js 22.9+ before suggesting 5.x. Keep the Link Call node on 4.x. See [Function link calls](../../node-red/templates/linkcall/README.md).
+
+## Home Assistant 2026.7 (released 2026-07-01)
 
 > Full "what this release means" reference: `home-assistant/references/release-2026-7.md` (also covers the 2026.6 `platform: template` removal).
 
@@ -43,6 +51,10 @@
 - **Voice: vacuum area cleaning** — Ask Assist to clean a specific area. → Route to **Echo**
 - **New integrations** — UniFi Access, WiiM, Solarman, TRMNL (e-paper display). → Route to **Grid** (UniFi), **Ada** (others)
 - **Backup upload progress** — Per-location upload percentage visible. → Route to **Forge**
+
+## ESPHome 2026.11.3
+
+Route to Volt. Check ESP-IDF pins, sub-device relations and per-channel I2C clocks. See [November guidance](../../esphome/references/release-2026-11.md).
 
 ## ESPHome 2026.10 (released 2026-10-21)
 

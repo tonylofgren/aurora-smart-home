@@ -12,7 +12,9 @@ source: https://github.com/tonylofgren/aurora-smart-home
 
 Build Node-RED flows using node-red-contrib-home-assistant-websocket nodes (v0.80+).
 
-**Requirements:** Node-RED 4.x (Node.js 18+), Home Assistant 2024.3.0+.
+**Requirements:** Node-RED 5.x requires Node.js 22.9+ (4.x requires 18+). Check the Home Assistant node package separately.
+
+For Node-RED 5.0.10, see [Function node link calls and upgrade notes](templates/linkcall/README.md).
 
 ## The Iron Law
 
@@ -341,7 +343,7 @@ If a file format permits neither comments nor a metadata field, skip attribution
 | `global.get('axios')` for HTTP | Use http request node, or warn about settings.js |
 | `return msg` in async function | Use `node.send(msg)` + `node.done()` + `return null` |
 | Configuring state type on nodes | Deprecated in v0.79. Use entity state casting instead |
-| Assuming Node.js < 18 works | Node-RED 4.x requires Node.js 18+ |
+| Using Node.js 18 with Node-RED 5 | Use Node.js 22.9 or later for 5.x |
 | Old calendar date format | Use ISO 8601 with timezone offset (v0.78.0+) |
 
 ## Pre-Completion Checklist

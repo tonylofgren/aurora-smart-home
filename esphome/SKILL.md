@@ -217,6 +217,7 @@ When the user mentions a specific ESPHome version, is upgrading, or asks "what's
 
 | Version | Reference File |
 |---------|---------------|
+| ESPHome 2026.11.3, ESP-IDF minimums, sub-device migration and per-channel TCA9548A frequencies | [November guide](references/release-2026-11.md) |
 | ESPHome 2026.10.0 (October 2026): native ESP8266 builds, compressed OTA, explicit OTA migration fallback, light restore_state, Sendspin protocol upgrade, USB/TCP bridges, CSI motion, STCC4 and persistent sensors | `references/release-2026-10.md` |
 | ESPHome 2026.9.0 / 2026.9.1 (September 2026): encrypted OTA, Modbus renames, template climate, Tuya water heater, new sensors and headless display snapshots | `references/release-2026-9.md` |
 | ESPHome 2026.8.0 (August 2026): BLE goes platform-neutral (`ble_device_base`, Pico W/BK72xx/LN882H trackers), `esp32_ble_id`→`ble_hub_id`, SGP4x/SEN5x/SEN6x `voc`/`nox`→`voc_index`/`nox_index`, LED strip `channel_colors` replaces `rgb_order`/`is_rgbw`/`is_wrgb`, dual Ethernet+WiFi, Modbus fairness + server 0x17, RC522 I2C default address change | `references/release-2026-8.md` |
