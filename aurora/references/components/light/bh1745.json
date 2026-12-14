@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schemas/component-profile.schema.json",
+  "schema_version": "1.2",
+  "component_id": "bh1745",
+  "display_name": "ROHM BH1745NUC",
+  "type": "optical_sensor",
+  "category": "light",
+  "protocol": "i2c",
+  "last_verified": "2026-12-14",
+  "pin_requirements": {
+    "count": 2,
+    "type": "sda_scl",
+    "adc_required": false,
+    "strapping_pin_ok": false
+  },
+  "power": {
+    "voltage_min": 2.3,
+    "voltage_max": 3.6,
+    "tolerates_5v": false
+  },
+  "i2c": {
+    "default_addresses": [
+      "0x38"
+    ]
+  },
+  "limitations": {
+    "hardware": "Confirm the address and the board pull-up rail."
+  },
+  "calibration": {
+    "check": "Capture black and white references under the intended lighting."
+  },
+  "esphome": {
+    "platform": "bh1745",
+    "min_version": "2026.11.0",
+    "config_template": "esphome/assets/templates/2026-11/bh1745.yaml",
+    "example_gpio": [
+      21,
+      22
+    ],
+    "guide": "https://esphome.io/components/sensor/bh1745/",
+    "driver": "https://github.com/esphome/esphome/tree/2026.11.3/esphome/components/bh1745"
+  },
+  "hardware_reference": "https://www.rohm.com/documents/11303/4199474/ROHMSensorBoard_Manual_EN.pdf#page=15",
+  "sourcing": {
+    "lcsc": "TBD"
+  }
+}

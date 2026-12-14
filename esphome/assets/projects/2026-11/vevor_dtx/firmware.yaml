@@ -1,0 +1,42 @@
+esphome:
+  name: aurora-vevor-dtx
+  min_version: 2026.11.3
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+api:
+  encryption:
+    key: !secret api_key
+
+remote_receiver:
+  id: weather_input
+  pin: GPIO27
+  filter: 20us
+  idle: 3ms
+
+vevor_dtx:
+  receiver_id: weather_input
+
+sensor:
+  - platform: vevor_dtx
+    temperature:
+      name: Garden temperature
+      filters:
+        - timeout: 10min
+    wind_speed:
+      name: Garden wind
+      filters:
+        - timeout: 10min
+    humidity:
+      name: Garden humidity
+      filters:
+        - timeout: 10min

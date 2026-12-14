@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schemas/component-profile.schema.json",
+  "schema_version": "1.2",
+  "component_id": "ld6004",
+  "display_name": "HLK-LD6004",
+  "type": "motion_sensor",
+  "category": "motion",
+  "protocol": "uart",
+  "last_verified": "2026-12-14",
+  "pin_requirements": {
+    "count": 2,
+    "type": "uart_tx_rx",
+    "adc_required": false,
+    "strapping_pin_ok": false
+  },
+  "power": {
+    "voltage_min": 3.1,
+    "voltage_max": 3.5,
+    "tolerates_5v": false,
+    "logic_level_v": 3.3
+  },
+  "uart": {
+    "baud_rate": 115200,
+    "data_bits": 8,
+    "parity": "NONE",
+    "stop_bits": 1
+  },
+  "limitations": {
+    "hardware": "Use TX0 and RX0. Reserve at least 1 A at 3.3 V, ripple at most 50 mV. DC converters must switch at 2 MHz or higher."
+  },
+  "calibration": {
+    "check": "Map the room edges and verify absence with fans running."
+  },
+  "esphome": {
+    "platform": "ld6004",
+    "min_version": "2026.11.0",
+    "config_template": "esphome/assets/templates/2026-11/ld6004.yaml",
+    "example_gpio": [
+      17,
+      16
+    ],
+    "guide": "https://esphome.io/components/sensor/ld6004/",
+    "driver": "https://github.com/esphome/esphome/tree/2026.11.3/esphome/components/ld6004"
+  },
+  "hardware_reference": "https://esphome.io/components/sensor/ld6004/",
+  "sourcing": {
+    "lcsc": "TBD"
+  }
+}

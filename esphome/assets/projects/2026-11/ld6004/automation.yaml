@@ -1,0 +1,31 @@
+alias: Aurora Reading nook
+mode: single
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.reading_nook_presence
+    from: "off"
+    to: "on"
+conditions:
+  - condition: state
+    entity_id: sun.sun
+    state: below_horizon
+  - condition: state
+    entity_id: light.reading_lamp
+    state: "off"
+actions:
+  - action: light.turn_on
+    target:
+      entity_id: light.reading_lamp
+  - wait_for_trigger:
+      - trigger: state
+        entity_id: binary_sensor.reading_nook_presence
+        to: "off"
+      - trigger: state
+        entity_id: light.reading_lamp
+        to: "off"
+  - condition: state
+    entity_id: binary_sensor.reading_nook_presence
+    state: "off"
+  - action: light.turn_off
+    target:
+      entity_id: light.reading_lamp

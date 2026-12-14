@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schemas/component-profile.schema.json",
+  "schema_version": "1.2",
+  "component_id": "lis2dw12",
+  "display_name": "ST LIS2DW12",
+  "type": "motion_sensor",
+  "category": "motion",
+  "protocol": "i2c",
+  "last_verified": "2026-12-14",
+  "pin_requirements": {
+    "count": 2,
+    "type": "sda_scl",
+    "adc_required": false,
+    "strapping_pin_ok": false
+  },
+  "power": {
+    "voltage_min": 1.62,
+    "voltage_max": 3.6,
+    "tolerates_5v": false
+  },
+  "i2c": {
+    "default_addresses": [
+      "0x19"
+    ]
+  },
+  "limitations": {
+    "hardware": "Verify VDDIO and address selection separately."
+  },
+  "calibration": {
+    "check": "Log each axis with the lid fully open and fully closed."
+  },
+  "esphome": {
+    "platform": "lis2dw12",
+    "min_version": "2026.11.0",
+    "config_template": "esphome/assets/templates/2026-11/lis2dw12.yaml",
+    "example_gpio": [
+      21,
+      22
+    ],
+    "guide": "https://esphome.io/components/sensor/lis2dw12/",
+    "driver": "https://github.com/esphome/esphome/tree/2026.11.3/esphome/components/lis2dw12_i2c"
+  },
+  "hardware_reference": "https://www.st.com/resource/en/datasheet/lis2dw12.pdf",
+  "sourcing": {
+    "lcsc": "TBD"
+  }
+}

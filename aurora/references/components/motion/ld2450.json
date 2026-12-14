@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schemas/component-profile.schema.json",
+  "schema_version": "1.2",
+  "component_id": "ld2450",
+  "display_name": "HLK-LD2450",
+  "type": "motion_sensor",
+  "category": "motion",
+  "protocol": "uart",
+  "last_verified": "2026-12-14",
+  "pin_requirements": {
+    "count": 2,
+    "type": "uart_tx_rx",
+    "adc_required": false,
+    "strapping_pin_ok": false
+  },
+  "power": {
+    "voltage_min": 5.0,
+    "voltage_max": 5.0,
+    "tolerates_5v": true
+  },
+  "uart": {
+    "baud_rate": 256000,
+    "data_bits": 8,
+    "parity": "NONE",
+    "stop_bits": 1
+  },
+  "limitations": {
+    "hardware": "5 V nominal, supply capacity above 200 mA. Match the configured baud rate."
+  },
+  "calibration": {
+    "check": "Walk the vertices of each polygon in radar coordinates. Recheck after moving the sensor."
+  },
+  "esphome": {
+    "platform": "ld2450",
+    "min_version": "2026.11.0",
+    "config_template": "esphome/assets/templates/2026-11/ld2450.yaml",
+    "example_gpio": [
+      17,
+      16
+    ],
+    "guide": "https://esphome.io/components/sensor/ld2450/",
+    "driver": "https://github.com/esphome/esphome/tree/2026.11.3/esphome/components/ld2450"
+  },
+  "hardware_reference": "https://h.hlktech.com/download/HLK-LD2450-24G/1/HLK%20LD2450%201T2R%E8%BF%90%E5%8A%A8%E7%9B%AE%E6%A0%87%E6%A3%80%E6%B5%8B%E8%BF%BD%E8%B8%AA%E6%A8%A1%E7%BB%84%E8%AF%B4%E6%98%8E%E4%B9%A6%20V1.02%20.pdf",
+  "sourcing": {
+    "lcsc": "TBD"
+  }
+}

@@ -1,0 +1,14 @@
+alias: Aurora Garden weather
+mode: single
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.garden_wind
+    above: 10
+    for:
+      minutes: 2
+actions:
+  - action: persistent_notification.create
+    data:
+      notification_id: aurora_vevor_dtx
+      title: "Garden weather"
+      message: "Garden wind has exceeded 10 m/s for two minutes. Check the station console."

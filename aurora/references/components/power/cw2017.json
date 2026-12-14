@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schemas/component-profile.schema.json",
+  "schema_version": "1.2",
+  "component_id": "cw2017",
+  "display_name": "CellWise CW2017",
+  "type": "fuel_gauge",
+  "category": "power",
+  "protocol": "i2c",
+  "last_verified": "2026-12-14",
+  "pin_requirements": {
+    "count": 2,
+    "type": "sda_scl",
+    "adc_required": false,
+    "strapping_pin_ok": false
+  },
+  "power": {
+    "status": "unverified"
+  },
+  "i2c": {
+    "default_addresses": [
+      "0x63"
+    ]
+  },
+  "limitations": {
+    "hardware": "Confirm the exact board supply before wiring. Startup can write a new cell profile."
+  },
+  "calibration": {
+    "check": "Require the manufacturer's 80-byte cell profile. Reject all-zero fixtures."
+  },
+  "esphome": {
+    "platform": "cw2017",
+    "min_version": "2026.11.0",
+    "config_template": "esphome/assets/templates/2026-11/cw2017.yaml",
+    "example_gpio": [
+      21,
+      22
+    ],
+    "guide": "https://esphome.io/components/sensor/cw2017/",
+    "driver": "https://github.com/esphome/esphome/tree/2026.11.3/esphome/components/cw2017"
+  },
+  "hardware_reference": "https://esphome.io/components/sensor/cw2017/",
+  "sourcing": {
+    "lcsc": "TBD"
+  }
+}

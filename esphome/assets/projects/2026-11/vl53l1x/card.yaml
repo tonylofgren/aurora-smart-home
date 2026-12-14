@@ -1,0 +1,12 @@
+type: vertical-stack
+cards:
+  - type: entities
+    title: Storage bin
+    show_header_toggle: false
+    entities:
+      - sensor.bin_fill
+      - sensor.bin_headroom
+  - type: history-graph
+    hours_to_show: 24
+    entities:
+      - sensor.bin_fill

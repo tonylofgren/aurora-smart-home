@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schemas/component-profile.schema.json",
+  "schema_version": "1.2",
+  "component_id": "apds9930",
+  "display_name": "Broadcom APDS-9930",
+  "type": "optical_sensor",
+  "category": "light",
+  "protocol": "i2c",
+  "last_verified": "2026-12-14",
+  "pin_requirements": {
+    "count": 2,
+    "type": "sda_scl",
+    "adc_required": false,
+    "strapping_pin_ok": false
+  },
+  "power": {
+    "voltage_min": 2.2,
+    "voltage_max": 3.6,
+    "tolerates_5v": false
+  },
+  "i2c": {
+    "default_addresses": [
+      "0x39"
+    ]
+  },
+  "limitations": {
+    "hardware": "Chip supply only. Check LED supply separately. Shares 0x39 with AS7341."
+  },
+  "calibration": {
+    "check": "Measure near and far proximity with the enclosure fitted."
+  },
+  "esphome": {
+    "platform": "apds9930",
+    "min_version": "2026.11.0",
+    "config_template": "esphome/assets/templates/2026-11/apds9930.yaml",
+    "example_gpio": [
+      21,
+      22
+    ],
+    "guide": "https://esphome.io/components/sensor/apds9930/",
+    "driver": "https://github.com/esphome/esphome/tree/2026.11.3/esphome/components/apds9930"
+  },
+  "hardware_reference": "https://www.broadcom.com/products/optical-sensors/integrated-ambient-light-and-proximity-sensors/apds-9930",
+  "sourcing": {
+    "lcsc": "TBD"
+  }
+}

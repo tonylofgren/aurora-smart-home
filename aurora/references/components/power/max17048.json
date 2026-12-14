@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schemas/component-profile.schema.json",
+  "schema_version": "1.2",
+  "component_id": "max17048",
+  "display_name": "Analog Devices MAX17048",
+  "type": "fuel_gauge",
+  "category": "power",
+  "protocol": "i2c",
+  "last_verified": "2026-12-14",
+  "pin_requirements": {
+    "count": 2,
+    "type": "sda_scl",
+    "adc_required": false,
+    "strapping_pin_ok": false
+  },
+  "power": {
+    "voltage_min": 2.5,
+    "voltage_max": 4.5,
+    "tolerates_5v": false
+  },
+  "i2c": {
+    "default_addresses": [
+      "0x36"
+    ]
+  },
+  "limitations": {
+    "hardware": "Single-cell MAX17048 only. Verify the existing board interface."
+  },
+  "calibration": {
+    "check": "Check reported charge at rest and compare successive wake cycles."
+  },
+  "esphome": {
+    "platform": "max17048",
+    "min_version": "2026.11.0",
+    "config_template": "esphome/assets/templates/2026-11/max17048.yaml",
+    "example_gpio": [
+      21,
+      22
+    ],
+    "guide": "https://esphome.io/components/sensor/max17048/",
+    "driver": "https://github.com/esphome/esphome/tree/2026.11.3/esphome/components/max17048"
+  },
+  "hardware_reference": "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX17048-MAX17049.pdf",
+  "sourcing": {
+    "lcsc": "TBD"
+  }
+}

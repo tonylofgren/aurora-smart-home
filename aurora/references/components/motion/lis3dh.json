@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schemas/component-profile.schema.json",
+  "schema_version": "1.2",
+  "component_id": "lis3dh",
+  "display_name": "ST LIS3DH",
+  "type": "motion_sensor",
+  "category": "motion",
+  "protocol": "i2c",
+  "last_verified": "2026-12-14",
+  "pin_requirements": {
+    "count": 2,
+    "type": "sda_scl",
+    "adc_required": false,
+    "strapping_pin_ok": false
+  },
+  "power": {
+    "voltage_min": 1.71,
+    "voltage_max": 3.6,
+    "tolerates_5v": false
+  },
+  "i2c": {
+    "default_addresses": [
+      "0x18"
+    ]
+  },
+  "limitations": {
+    "hardware": "Confirm VDDIO, I2C mode and the address selector."
+  },
+  "calibration": {
+    "check": "Compare Z readings on a level surface and at a known tilt."
+  },
+  "esphome": {
+    "platform": "lis3dh",
+    "min_version": "2026.11.0",
+    "config_template": "esphome/assets/templates/2026-11/lis3dh.yaml",
+    "example_gpio": [
+      21,
+      22
+    ],
+    "guide": "https://esphome.io/components/sensor/lis3dh/",
+    "driver": "https://github.com/esphome/esphome/tree/2026.11.3/esphome/components/lis3dh"
+  },
+  "hardware_reference": "https://www.st.com/resource/en/datasheet/lis3dh.pdf",
+  "sourcing": {
+    "lcsc": "TBD"
+  }
+}

@@ -1,0 +1,12 @@
+type: vertical-stack
+cards:
+  - type: entities
+    title: Reading nook
+    show_header_toggle: false
+    entities:
+      - binary_sensor.reading_nook_presence
+      - light.reading_lamp
+  - type: history-graph
+    hours_to_show: 24
+    entities:
+      - binary_sensor.reading_nook_presence

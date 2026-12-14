@@ -1,0 +1,33 @@
+esphome:
+  name: aurora-ld6004
+  min_version: 2026.11.3
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+api:
+  encryption:
+    key: !secret api_key
+
+uart:
+  tx_pin: GPIO17
+  rx_pin: GPIO16
+  baud_rate: 115200
+
+ld6004:
+
+binary_sensor:
+  - platform: ld6004
+    target:
+      name: Reading nook presence
+      filters:
+        - delayed_on: 2s
+        - delayed_off: 30s

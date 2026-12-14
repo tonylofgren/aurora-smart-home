@@ -1,0 +1,23 @@
+alias: Aurora Plant shelf
+mode: single
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.shelf_ppfd
+    below: 50
+    for:
+      minutes: 10
+  - trigger: time
+    at: "12:00:00"
+conditions:
+  - condition: time
+    after: "11:59:59"
+    before: "14:00:00"
+  - condition: numeric_state
+    entity_id: sensor.shelf_ppfd
+    below: 50
+actions:
+  - action: persistent_notification.create
+    data:
+      notification_id: aurora_as734x
+      title: "Plant shelf"
+      message: "Check the shelf lamp. Midday PPFD is below the comparison threshold."

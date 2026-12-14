@@ -1,0 +1,12 @@
+type: vertical-stack
+cards:
+  - type: entities
+    title: Plant shelf
+    show_header_toggle: false
+    entities:
+      - sensor.shelf_ppfd
+      - sensor.shelf_illuminance
+  - type: history-graph
+    hours_to_show: 24
+    entities:
+      - sensor.shelf_ppfd

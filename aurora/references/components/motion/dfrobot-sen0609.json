@@ -1,0 +1,52 @@
+{
+  "$schema": "../../schemas/component-profile.schema.json",
+  "schema_version": "1.2",
+  "component_id": "dfrobot-sen0609",
+  "display_name": "DFRobot SEN0609",
+  "type": "motion_sensor",
+  "category": "motion",
+  "protocol": "uart",
+  "last_verified": "2026-12-14",
+  "pin_requirements": {
+    "count": 2,
+    "type": "uart_tx_rx",
+    "adc_required": false,
+    "strapping_pin_ok": false
+  },
+  "power": {
+    "voltage_min": 3.3,
+    "voltage_max": 5.0,
+    "tolerates_5v": true,
+    "allowed_voltages": [
+      3.3,
+      5
+    ]
+  },
+  "uart": {
+    "baud_rate": 9600,
+    "data_bits": 8,
+    "parity": "NONE",
+    "stop_bits": 1
+  },
+  "limitations": {
+    "hardware": "Select UART mode. Use only 3.3 V or 5 V. Confirm variant before substituting SEN0610."
+  },
+  "calibration": {
+    "check": "Check for detections beyond the intended wall."
+  },
+  "esphome": {
+    "platform": "dfrobot_sen0609",
+    "min_version": "2026.11.0",
+    "config_template": "esphome/assets/templates/2026-11/dfrobot_sen0609.yaml",
+    "example_gpio": [
+      17,
+      16
+    ],
+    "guide": "https://esphome.io/components/dfrobot_sen0609/",
+    "driver": "https://github.com/esphome/esphome/tree/2026.11.3/esphome/components/dfrobot_sen0609"
+  },
+  "hardware_reference": "https://wiki.dfrobot.com/sen0609",
+  "sourcing": {
+    "lcsc": "TBD"
+  }
+}

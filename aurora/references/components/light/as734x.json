@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schemas/component-profile.schema.json",
+  "schema_version": "1.2",
+  "component_id": "as734x",
+  "display_name": "Adafruit AS7341 breakout",
+  "type": "optical_sensor",
+  "category": "light",
+  "protocol": "i2c",
+  "last_verified": "2026-12-14",
+  "pin_requirements": {
+    "count": 2,
+    "type": "sda_scl",
+    "adc_required": false,
+    "strapping_pin_ok": false
+  },
+  "power": {
+    "voltage_min": 3.0,
+    "voltage_max": 5.0,
+    "tolerates_5v": true
+  },
+  "i2c": {
+    "default_addresses": [
+      "0x39"
+    ]
+  },
+  "limitations": {
+    "hardware": "Match VIN to host logic. The bare chip uses 1.8 V. Check 0x39 conflicts. AS7343 and TCS3448 need their own hardware checks."
+  },
+  "calibration": {
+    "check": "Use fixed geometry and a reference light. Check saturation before changing gain."
+  },
+  "esphome": {
+    "platform": "as734x",
+    "min_version": "2026.11.0",
+    "config_template": "esphome/assets/templates/2026-11/as734x.yaml",
+    "example_gpio": [
+      21,
+      22
+    ],
+    "guide": "https://esphome.io/components/sensor/as734x/",
+    "driver": "https://github.com/esphome/esphome/tree/2026.11.3/esphome/components/as734x"
+  },
+  "hardware_reference": "https://learn.adafruit.com/adafruit-as7341-10-channel-light-color-sensor-breakout/pinouts",
+  "sourcing": {
+    "lcsc": "TBD"
+  }
+}

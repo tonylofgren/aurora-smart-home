@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/component-profile.schema.json",
+  "schema_version": "1.2",
+  "component_id": "aranet",
+  "display_name": "Aranet4 BLE",
+  "type": "air_sensor",
+  "category": "air-quality",
+  "protocol": "ble",
+  "last_verified": "2026-12-14",
+  "pin_requirements": {
+    "count": 0,
+    "type": "radio",
+    "adc_required": false,
+    "strapping_pin_ok": false
+  },
+  "power": {
+    "status": "independent"
+  },
+  "limitations": {
+    "hardware": "Passively receive advertisements. No direct electrical connection."
+  },
+  "calibration": {
+    "check": "Confirm broadcasting and the actual device MAC. Compare with the local display."
+  },
+  "esphome": {
+    "platform": "aranet",
+    "min_version": "2026.11.0",
+    "config_template": "esphome/assets/templates/2026-11/aranet.yaml",
+    "example_gpio": [],
+    "guide": "https://esphome.io/components/sensor/aranet/",
+    "driver": "https://github.com/esphome/esphome/tree/2026.11.3/esphome/components/aranet"
+  },
+  "hardware_reference": "https://esphome.io/components/sensor/aranet/",
+  "sourcing": {
+    "lcsc": "TBD"
+  }
+}

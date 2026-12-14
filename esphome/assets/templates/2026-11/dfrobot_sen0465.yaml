@@ -5,6 +5,6 @@ i2c:
 sensor:
   - platform: dfrobot_sen0465_i2c
     model: SEN0465
-    address: 0x76
+    address: 0x76  # A0=1, A1=0. Both high selects 0x77.
     concentration:
       name: Bench oxygen

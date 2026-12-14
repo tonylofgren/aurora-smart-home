@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schemas/component-profile.schema.json",
+  "schema_version": "1.2",
+  "component_id": "vl53l1x",
+  "display_name": "Adafruit VL53L1X breakout",
+  "type": "motion_sensor",
+  "category": "motion",
+  "protocol": "i2c",
+  "last_verified": "2026-12-14",
+  "pin_requirements": {
+    "count": 2,
+    "type": "sda_scl",
+    "adc_required": false,
+    "strapping_pin_ok": false
+  },
+  "power": {
+    "voltage_min": 3.0,
+    "voltage_max": 5.0,
+    "tolerates_5v": true
+  },
+  "i2c": {
+    "default_addresses": [
+      "0x29"
+    ]
+  },
+  "limitations": {
+    "hardware": "Match breakout VIN to host logic. Leave XSHUT enabled. This profile excludes the bare chip."
+  },
+  "calibration": {
+    "check": "Record empty and full distances in metres. Reject invalid readings."
+  },
+  "esphome": {
+    "platform": "vl53l1x",
+    "min_version": "2026.11.0",
+    "config_template": "esphome/assets/templates/2026-11/vl53l1x.yaml",
+    "example_gpio": [
+      21,
+      22
+    ],
+    "guide": "https://esphome.io/components/sensor/vl53l1x/",
+    "driver": "https://github.com/esphome/esphome/tree/2026.11.3/esphome/components/vl53l1x"
+  },
+  "hardware_reference": "https://learn.adafruit.com/adafruit-vl53l1x/pinouts",
+  "sourcing": {
+    "lcsc": "TBD"
+  }
+}

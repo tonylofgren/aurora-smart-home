@@ -290,6 +290,8 @@ When a request involves more than YAML configuration, hand it off to the right s
 
 ### Home Assistant 2026.11 and 2026.12
 
+For ESPHome sensor automations and dashboard cards, see [five standalone builds](../esphome/assets/projects/2026-11/README.md). Confirm the actual entity IDs before applying examples.
+
 For target exclusions, multi-press and hold triggers, read [the December guide](references/release-2026-12.md) alongside the older syntax snapshots.
 
 ### What's new in HA 2026.5 (released 2026-05-06)

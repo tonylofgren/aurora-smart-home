@@ -15,6 +15,8 @@ The validator also runs on GPIO expanders (`aurora/references/expanders/`) and I
 - `expander_profiles` (optional): parsed expander profiles for any chips on the bus.
 - `schematic` (optional): parsed `<project>/hardware/schematic.json` when present. The members of each I2C bus can be read directly from the nets that carry SDA/SCL (one net pair per bus); run `python aurora/scripts/validate_schematic.py` first to rule out netlist errors.
 
+For component profiles, parse hexadecimal address strings as integers before comparison. Use the actual configured address when verified. The AS7341 and APDS-9930 examples both select `0x39`. Two different bus IDs on the same pins do not isolate them. Use separate physical buses or separate multiplexer channels.
+
 ## Checks
 
 For each I2C bus in `bus_assignments`:
@@ -27,7 +29,7 @@ For each I2C bus in `bus_assignments`:
 
 4. **GPIO expander address collision** — expanders themselves have I2C addresses (PCF8574 defaults to 0x20-0x27 depending on A0/A1/A2 strap pins, MCP23017 similarly). Apply check #1 to expander chips as well as sensors.
 
-5. **Common 7-bit reserved range** — addresses 0x00-0x07 and 0x78-0x7F are reserved by the I2C specification. Fail if any component is wired to one: `0x<addr> is in the I2C reserved range (0x00-0x07 or 0x78-0x7F). Pick a different default for <component_id>.` This catches mis-keyed addresses, not intentional design choices.
+5. **Common 7-bit reserved range** — addresses 0x00-0x07 and 0x78-0x7F are reserved by the I2C specification. For [MT6701](https://esphome.io/components/sensor/mt6701/) at its documented 0x06 default, warn that scans skip the device and require a direct read. Still check collisions. Otherwise fail on a reserved address: `0x<addr> is in the I2C reserved range (0x00-0x07 or 0x78-0x7F). Pick a different default for <component_id>.` This catches mis-keyed addresses, not intentional design choices.
 
 6. **Maximum speed mismatch** — when components on the same bus have differing `i2c.max_speed_khz` values, the bus speed must be set to the lowest. Emit a warning: `Bus '<bus_id>' runs <a> @ <a_max>kHz and <b> @ <b_max>kHz on the same lines. Set the ESPHome i2c frequency to <min(a_max, b_max)>kHz; otherwise the slower device misbehaves.`
 

@@ -15,6 +15,8 @@ Volt MUST run this validator after pin allocation (Step 7 of the validation work
 
 ## Checks
 
+For sensor profiles, `esphome.example_gpio` records a tested configuration's pin order, never a board reservation. Verify UART TX/RX direction, baud rate, parity, data bits and stop bits against the actual module. Check BLE capability for radio-only devices. For CW2017, require the exact 80-byte cell profile before any upload. Reject placeholder or all-zero profiles.
+
 For every GPIO number in `pin_assignments`:
 
 1. **Existence**: number must be in `board_profile.gpio.valid_pins`. If not, fail with: `GPIO <N> does not exist on <display_name>. Valid range: <list>.`

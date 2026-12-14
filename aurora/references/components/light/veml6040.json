@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schemas/component-profile.schema.json",
+  "schema_version": "1.2",
+  "component_id": "veml6040",
+  "display_name": "Vishay VEML6040",
+  "type": "optical_sensor",
+  "category": "light",
+  "protocol": "i2c",
+  "last_verified": "2026-12-14",
+  "pin_requirements": {
+    "count": 2,
+    "type": "sda_scl",
+    "adc_required": false,
+    "strapping_pin_ok": false
+  },
+  "power": {
+    "voltage_min": 2.5,
+    "voltage_max": 3.6,
+    "tolerates_5v": false
+  },
+  "i2c": {
+    "default_addresses": [
+      "0x10"
+    ]
+  },
+  "limitations": {
+    "hardware": "Check I2C pull-ups against both logic rails."
+  },
+  "calibration": {
+    "check": "Shield from room light and compare RGB channels with the indicator off and on."
+  },
+  "esphome": {
+    "platform": "veml6040",
+    "min_version": "2026.11.0",
+    "config_template": "esphome/assets/templates/2026-11/veml6040.yaml",
+    "example_gpio": [
+      21,
+      22
+    ],
+    "guide": "https://esphome.io/components/sensor/veml6040/",
+    "driver": "https://github.com/esphome/esphome/tree/2026.11.3/esphome/components/veml6040"
+  },
+  "hardware_reference": "https://www.vishay.com/docs/84331/designingveml6040.pdf",
+  "sourcing": {
+    "lcsc": "TBD"
+  }
+}

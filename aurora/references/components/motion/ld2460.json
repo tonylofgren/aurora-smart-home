@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schemas/component-profile.schema.json",
+  "schema_version": "1.2",
+  "component_id": "ld2460",
+  "display_name": "HLK-LD2460",
+  "type": "motion_sensor",
+  "category": "motion",
+  "protocol": "uart",
+  "last_verified": "2026-12-14",
+  "pin_requirements": {
+    "count": 2,
+    "type": "uart_tx_rx",
+    "adc_required": false,
+    "strapping_pin_ok": false
+  },
+  "power": {
+    "voltage_min": 5.0,
+    "voltage_max": 5.0,
+    "tolerates_5v": true
+  },
+  "uart": {
+    "baud_rate": 115200,
+    "data_bits": 8,
+    "parity": "NONE",
+    "stop_bits": 1
+  },
+  "limitations": {
+    "hardware": "5 V nominal, supply capacity above 200 mA. Target counts track movement."
+  },
+  "calibration": {
+    "check": "Compare single and paired walks before relying on occupancy trends."
+  },
+  "esphome": {
+    "platform": "ld2460",
+    "min_version": "2026.11.0",
+    "config_template": "esphome/assets/templates/2026-11/ld2460.yaml",
+    "example_gpio": [
+      17,
+      16
+    ],
+    "guide": "https://esphome.io/components/sensor/ld2460/",
+    "driver": "https://github.com/esphome/esphome/tree/2026.11.3/esphome/components/ld2460"
+  },
+  "hardware_reference": "https://www.hlktech.com/cn/Goods-345.html",
+  "sourcing": {
+    "lcsc": "TBD"
+  }
+}

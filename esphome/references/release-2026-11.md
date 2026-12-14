@@ -4,7 +4,7 @@ The [November release](https://esphome.io/blog/2026/11/18/esphome-2026-11/) redu
 
 ## Sensor projects
 
-Choose from [25 sensor packages and project ideas](../assets/templates/2026-11/README.md). Each entry links to the official guide and tagged driver source.
+Start with [five standalone builds](../assets/projects/2026-11/README.md) for paired firmware and Home Assistant examples. Choose from [25 sensor packages and project ideas](../assets/templates/2026-11/README.md). Each entry links to the official guide and tagged driver source.
 
 ## Before rebuilding
 

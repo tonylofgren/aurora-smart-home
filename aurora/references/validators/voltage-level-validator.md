@@ -21,15 +21,19 @@ Volt MUST run this validator after pin allocation (Step 7) and before generating
 
 ## Checks
 
-For each component in `component_assignments`:
+For each component in `component_assignments`, match the exact module in `display_name` and review `limitations.hardware` and `hardware_reference`. A breakout regulator can change the allowed supply. Apply these checks before comparing voltages.
+
+- If `power.status` is `unverified`, stop wiring advice until the manufacturer confirms the supply. If it is `independent`, skip supply calculations only. Check every wired signal, including receiver outputs. A passive BLE listener uses no GPIO.
+- If `power.allowed_voltages` exists, accept only listed supplies. Equal minimum and maximum specify a nominal supply. Verify current capacity separately.
+- For analog inputs, verify the maximum divided voltage against both ADC measurement range and absolute pin limits. Confirm resistor ratio and scaling. Never extrapolate digital logic levels to an ADC.
 
 1. **Supply outside profile range** — if `supply_voltage` is below `component_profiles[<id>].power.voltage_min` or above `voltage_max`, fail: `<component_id> is being supplied at <V>V but its profile says <min>V-<max>V. Re-check the wiring or pick a different sensor.`
 
-2. **5V sensor on 3.3V-only logic** — if `component_assignments[<id>].supply_voltage` is 5 and `component_assignments[<id>].uses_logic_lines` is true and `board_profile.power.gpio_5v_tolerant` is false, fail: `<component_id> is supplied at 5V on a 3.3V-only board (<display_name>). The sensor's logic outputs will exceed the GPIO's max input voltage (3.6V) and can damage the chip. Add a BSS138 level shifter on the data lines, or supply the sensor at 3.3V if its profile allows.`
+2. **Signal compatibility** — check each output, input threshold and pull-up rail against its receiver. Use documented `power.logic_level_v` for the named variant, independently of supply voltage. Stop on unknown or incompatible levels until verified or translated. For example, [APC1](../components/air-quality/apc1.json) uses 5 V fan power and 3.3 V UART. A 5 V pull-up on an ESP32 input still fails.
 
 3. **Component flags level shifter as required** — if `component_profiles[<id>].power.level_shifter_required_on_5v_board` is true and `supply_voltage` is 5, fail: `<component_id>'s profile flags 'level_shifter_required_on_5v_board'. Add a BSS138 (recommended for I2C) or TXS0108E (general-purpose) shifter between the sensor and the ESP32. See aurora/references/voltage-shifters/.`
 
-4. **Board cannot supply requested voltage** — if `supply_voltage` is 5 and `board_profile.power.input_voltage_range` does not include 5V routing (no `5V` mentioned in the field), fail: `<display_name> cannot supply 5V to the component without external power. Either run the sensor at 3.3V (if its profile allows) or add an external 5V rail and shifter.`
+4. **Board cannot supply requested voltage** — if the board must power the sensor, `supply_voltage` is 5 and `board_profile.power.input_voltage_range` does not include 5V routing (no `5V` mentioned in the field), fail: `<display_name> cannot supply 5V to the component without external power. Either run the sensor at 3.3V (if its profile allows) or add an external 5V rail and shifter.`
 
 5. **3.3V sensor below board logic** — if `component_assignments[<id>].supply_voltage` is 3.3 and the component's profile minimum is above 3.3 (e.g. some 5V-only relays), fail: `<component_id> requires a minimum of <min>V but is being supplied at 3.3V. The sensor will either not power on or behave erratically.`
 
@@ -68,7 +72,7 @@ component_profiles.dht22.power: {voltage_min: 3.3, voltage_max: 6.0, tolerates_5
 Output:
 ```
 Failures:
-- dht22 is supplied at 5V on a 3.3V-only board (ESP32-S3 DevKit C-1). The sensor's logic outputs will exceed the GPIO's max input voltage (3.6V) and can damage the chip. Add a BSS138 level shifter on the data lines, or supply the sensor at 3.3V if its profile allows.
+- Confirm the actual signal levels for dht22 before connecting to the ESP32.
 - dht22's profile flags 'level_shifter_required_on_5v_board'. Add a BSS138 (recommended for I2C) or TXS0108E (general-purpose) shifter between the sensor and the ESP32. See aurora/references/voltage-shifters/.
 ```
 
@@ -107,7 +111,7 @@ component_profiles.relay_module_5v.power: {voltage_min: 4.5, voltage_max: 5.5, t
 Output:
 ```
 Failures:
-- relay_module_5v is supplied at 5V on a 3.3V-only board (ESP32 DevKit V1). The sensor's logic outputs will exceed the GPIO's max input voltage (3.6V) and can damage the chip. Add a BSS138 level shifter on the data lines, or supply the sensor at 3.3V if its profile allows.
+- Confirm the actual signal levels for relay_module_5v before connecting to the ESP32.
 - relay_module_5v's profile flags 'level_shifter_required_on_5v_board'. Add a BSS138 (recommended for I2C) or TXS0108E (general-purpose) shifter between the sensor and the ESP32. See aurora/references/voltage-shifters/.
 ```
 

@@ -20,7 +20,7 @@ instead of code that fails silently.
 [![Home Assistant](https://img.shields.io/badge/Home_Assistant-2026.12.2-41BDF5.svg)](https://www.home-assistant.io/)
 [![ESPHome](https://img.shields.io/badge/ESPHome-2026.11.3-000000.svg)](https://esphome.io/)
 [![Node-RED](https://img.shields.io/badge/Node--RED-5.0.10-8F0000.svg)](https://nodered.org/)
-[![Version](https://img.shields.io/badge/Version-v1.22.0-success.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-v1.22.1-success.svg)](CHANGELOG.md)
 [![Validated](https://img.shields.io/badge/Validated-against_datasheets-success.svg)](aurora/references/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Support Nabu Casa](https://img.shields.io/badge/Support_HA-Nabu_Casa-3b8cd3.svg)](https://www.nabucasa.com)
@@ -109,6 +109,37 @@ Home Assistant automation, Python, or a Node-RED flow.
 
 ---
 
+## [Aurora v1.22.1](https://github.com/tonylofgren/aurora-smart-home/releases/tag/v1.22.1) · December 14, 2026
+
+[Five ESP32 projects](esphome/assets/projects/2026-11/README.md) include standalone firmware, wiring diagrams, calibration steps, Home Assistant automations and dashboard cards.
+
+| Project | ESPHome | Home Assistant |
+|---|---|---|
+| [Reading light](esphome/assets/projects/2026-11/ld6004/README.md) | [ld6004](esphome/assets/projects/2026-11/ld6004/firmware.yaml) | [After-dark presence lighting](esphome/assets/projects/2026-11/ld6004/automation.yaml) · [Card](esphome/assets/projects/2026-11/ld6004/card.yaml) |
+| [Storage bin](esphome/assets/projects/2026-11/vl53l1x/README.md) | [vl53l1x](esphome/assets/projects/2026-11/vl53l1x/firmware.yaml) | [Fill percentage notification](esphome/assets/projects/2026-11/vl53l1x/automation.yaml) · [Card](esphome/assets/projects/2026-11/vl53l1x/card.yaml) |
+| [Plant shelf](esphome/assets/projects/2026-11/as734x/README.md) | [as734x](esphome/assets/projects/2026-11/as734x/firmware.yaml) | [Low midday PPFD](esphome/assets/projects/2026-11/as734x/automation.yaml) · [Card](esphome/assets/projects/2026-11/as734x/card.yaml) |
+| [Kitchen air](esphome/assets/projects/2026-11/apc1/README.md) | [apc1](esphome/assets/projects/2026-11/apc1/firmware.yaml) | [Sustained PM2.5](esphome/assets/projects/2026-11/apc1/automation.yaml) · [Card](esphome/assets/projects/2026-11/apc1/card.yaml) |
+| [Garden weather](esphome/assets/projects/2026-11/vevor_dtx/README.md) | [vevor_dtx](esphome/assets/projects/2026-11/vevor_dtx/firmware.yaml) | [Wind alert and history](esphome/assets/projects/2026-11/vevor_dtx/automation.yaml) · [Card](esphome/assets/projects/2026-11/vevor_dtx/card.yaml) |
+
+### From the bin level firmware
+
+Measure the distance to the material when the bin is empty and full. A reading of 0.50 m between 0.80 m empty and 0.20 m full gives 50%. The [VL53L1X firmware](esphome/assets/projects/2026-11/vl53l1x/firmware.yaml) applies a median filter before this ESPHome lambda.
+
+```cpp
+const float empty = ${empty_m};
+const float full = ${full_m};
+const float distance = id(headroom).state;
+if (!(empty > full && full > 0 && distance > 0 && std::isfinite(distance))) return NAN;
+return clamp(100.0f * (empty - distance) / (empty - full), 0.0f, 100.0f);
+```
+
+The [25 sensor packages](esphome/assets/templates/2026-11/README.md) now link to individual hardware profiles with example GPIO assignments, interface settings and calibration checks. Aurora checks supply voltage separately from signal levels.
+
+[See all releases and earlier examples](CHANGELOG.md)
+
+<details>
+<summary><strong>Previous release notes</strong> (v1.9.2 - v1.22.0)</summary>
+
 ## [Aurora v1.22.0](https://github.com/tonylofgren/aurora-smart-home/releases/tag/v1.22.0) · December 14, 2026
 
 Explore [25 ESPHome sensor packages and project ideas](esphome/assets/templates/2026-11/README.md). Each includes a first check and links to the official guide and driver code for ESPHome 2026.11.3.
@@ -116,11 +147,6 @@ Explore [25 ESPHome sensor packages and project ideas](esphome/assets/templates/
 - Measure [storage bin fill with VL53L1X](esphome/assets/templates/2026-11/vl53l1x.yaml).
 - Separate a desk from a walkway with [LD2450 polygon zones](esphome/assets/templates/2026-11/ld2450.yaml).
 - Compare plant shelf lighting with [AS7341 illuminance and PPFD](esphome/assets/templates/2026-11/as734x.yaml).
-
-[See all releases and earlier examples](CHANGELOG.md)
-
-<details>
-<summary><strong>Previous release notes</strong> (v1.9.2 - v1.21.0)</summary>
 
 ## [Aurora v1.21.0](https://github.com/tonylofgren/aurora-smart-home/releases/tag/v1.21.0) · December 14, 2026
 

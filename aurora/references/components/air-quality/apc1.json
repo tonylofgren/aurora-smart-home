@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schemas/component-profile.schema.json",
+  "schema_version": "1.2",
+  "component_id": "apc1",
+  "display_name": "ScioSense APC1",
+  "type": "air_sensor",
+  "category": "air-quality",
+  "protocol": "uart",
+  "last_verified": "2026-12-14",
+  "pin_requirements": {
+    "count": 2,
+    "type": "uart_tx_rx",
+    "adc_required": false,
+    "strapping_pin_ok": false
+  },
+  "power": {
+    "voltage_min": 4.5,
+    "voltage_max": 5.5,
+    "tolerates_5v": true,
+    "logic_level_v": 3.3
+  },
+  "uart": {
+    "baud_rate": 9600,
+    "data_bits": 8,
+    "parity": "NONE",
+    "stop_bits": 1
+  },
+  "limitations": {
+    "hardware": "Use nominal 5 V for the fan. Pins 4 and 5 use 3.3 V UART. Leave unused pins 3, 6, 7 and 8 open."
+  },
+  "calibration": {
+    "check": "Keep airflow clear. Compare ambient PM values with a stable baseline."
+  },
+  "esphome": {
+    "platform": "apc1",
+    "min_version": "2026.11.0",
+    "config_template": "esphome/assets/templates/2026-11/apc1.yaml",
+    "example_gpio": [
+      17,
+      16
+    ],
+    "guide": "https://esphome.io/components/sensor/apc1/",
+    "driver": "https://github.com/esphome/esphome/tree/2026.11.3/esphome/components/apc1"
+  },
+  "hardware_reference": "https://www.sciosense.com/wp-content/uploads/2024/07/APC1-Datasheet.pdf",
+  "sourcing": {
+    "lcsc": "TBD"
+  }
+}

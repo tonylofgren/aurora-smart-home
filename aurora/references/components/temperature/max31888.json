@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schemas/component-profile.schema.json",
+  "schema_version": "1.2",
+  "component_id": "max31888",
+  "display_name": "Analog Devices MAX31888",
+  "type": "temperature_sensor",
+  "category": "temperature",
+  "protocol": "onewire",
+  "last_verified": "2026-12-14",
+  "pin_requirements": {
+    "count": 1,
+    "type": "data",
+    "adc_required": false,
+    "strapping_pin_ok": false
+  },
+  "power": {
+    "voltage_min": 1.7,
+    "voltage_max": 3.6,
+    "tolerates_5v": false
+  },
+  "limitations": {
+    "hardware": "External power only. Verify the data pull-up and pin assignment."
+  },
+  "calibration": {
+    "check": "Select a stable ROM address in multi-probe builds. Compare with a reference after settling."
+  },
+  "esphome": {
+    "platform": "max31888",
+    "min_version": "2026.11.0",
+    "config_template": "esphome/assets/templates/2026-11/max31888.yaml",
+    "example_gpio": [
+      27
+    ],
+    "guide": "https://esphome.io/components/sensor/max31888/",
+    "driver": "https://github.com/esphome/esphome/tree/2026.11.3/esphome/components/max31888"
+  },
+  "hardware_reference": "https://www.analog.com/en/products/MAX31888.html",
+  "sourcing": {
+    "lcsc": "TBD"
+  }
+}

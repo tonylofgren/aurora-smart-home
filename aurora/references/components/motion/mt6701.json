@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schemas/component-profile.schema.json",
+  "schema_version": "1.2",
+  "component_id": "mt6701",
+  "display_name": "MagnTek MT6701",
+  "type": "motion_sensor",
+  "category": "motion",
+  "protocol": "i2c",
+  "last_verified": "2026-12-14",
+  "pin_requirements": {
+    "count": 2,
+    "type": "sda_scl",
+    "adc_required": false,
+    "strapping_pin_ok": false
+  },
+  "power": {
+    "voltage_min": 3.0,
+    "voltage_max": 5.5,
+    "tolerates_5v": true
+  },
+  "i2c": {
+    "default_addresses": [
+      "0x06"
+    ]
+  },
+  "limitations": {
+    "hardware": "I2C setup only. The default 0x06 is skipped by bus scans. Test a direct read. Use 0x46 only if programmed."
+  },
+  "calibration": {
+    "check": "Centre a diametrically magnetized magnet and check the wrap at zero."
+  },
+  "esphome": {
+    "platform": "mt6701",
+    "min_version": "2026.11.0",
+    "config_template": "esphome/assets/templates/2026-11/mt6701.yaml",
+    "example_gpio": [
+      21,
+      22
+    ],
+    "guide": "https://esphome.io/components/sensor/mt6701/",
+    "driver": "https://github.com/esphome/esphome/tree/2026.11.3/esphome/components/mt6701_i2c"
+  },
+  "hardware_reference": "https://www.magntek.com.cn/upload/pdf/202407/MT6701_Rev.1.8.pdf",
+  "sourcing": {
+    "lcsc": "TBD"
+  }
+}

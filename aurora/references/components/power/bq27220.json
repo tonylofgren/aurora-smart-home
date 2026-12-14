@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schemas/component-profile.schema.json",
+  "schema_version": "1.2",
+  "component_id": "bq27220",
+  "display_name": "TI BQ27220",
+  "type": "fuel_gauge",
+  "category": "power",
+  "protocol": "i2c",
+  "last_verified": "2026-12-14",
+  "pin_requirements": {
+    "count": 2,
+    "type": "sda_scl",
+    "adc_required": false,
+    "strapping_pin_ok": false
+  },
+  "power": {
+    "voltage_min": 2.45,
+    "voltage_max": 4.5,
+    "tolerates_5v": false
+  },
+  "i2c": {
+    "default_addresses": [
+      "0x55"
+    ]
+  },
+  "limitations": {
+    "hardware": "BAT regulator input only. VDD is an output. Read an existing gauge on a supported board."
+  },
+  "calibration": {
+    "check": "Compare against the device display over a normal cycle."
+  },
+  "esphome": {
+    "platform": "bq27220",
+    "min_version": "2026.11.0",
+    "config_template": "esphome/assets/templates/2026-11/bq27220.yaml",
+    "example_gpio": [
+      21,
+      22
+    ],
+    "guide": "https://esphome.io/components/sensor/bq27220/",
+    "driver": "https://github.com/esphome/esphome/tree/2026.11.3/esphome/components/bq27220"
+  },
+  "hardware_reference": "https://www.ti.com/lit/ds/symlink/bq27220.pdf",
+  "sourcing": {
+    "lcsc": "TBD"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schemas/component-profile.schema.json",
+  "schema_version": "1.2",
+  "component_id": "sen6x",
+  "display_name": "Sensirion SEN69C",
+  "type": "air_sensor",
+  "category": "air-quality",
+  "protocol": "i2c",
+  "last_verified": "2026-12-14",
+  "pin_requirements": {
+    "count": 2,
+    "type": "sda_scl",
+    "adc_required": false,
+    "strapping_pin_ok": false
+  },
+  "power": {
+    "voltage_min": 3.15,
+    "voltage_max": 3.6,
+    "tolerates_5v": false
+  },
+  "i2c": {
+    "default_addresses": [
+      "0x6B"
+    ]
+  },
+  "limitations": {
+    "hardware": "Check the variant before selecting outputs. Keep airflow unobstructed."
+  },
+  "calibration": {
+    "check": "Check fan status before accepting particulate readings."
+  },
+  "esphome": {
+    "platform": "sen6x",
+    "min_version": "2026.11.0",
+    "config_template": "esphome/assets/templates/2026-11/sen6x.yaml",
+    "example_gpio": [
+      21,
+      22
+    ],
+    "guide": "https://esphome.io/components/sensor/sen6x/",
+    "driver": "https://github.com/esphome/esphome/tree/2026.11.3/esphome/components/sen6x"
+  },
+  "hardware_reference": "https://sensirion.com/products/catalog/SEN69C",
+  "sourcing": {
+    "lcsc": "TBD"
+  }
+}

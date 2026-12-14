@@ -1,0 +1,12 @@
+type: vertical-stack
+cards:
+  - type: entities
+    title: Kitchen air
+    show_header_toggle: false
+    entities:
+      - sensor.kitchen_fine_particles
+      - sensor.kitchen_humidity
+  - type: history-graph
+    hours_to_show: 24
+    entities:
+      - sensor.kitchen_fine_particles

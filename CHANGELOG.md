@@ -8,6 +8,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.22.1] - 2026-12-14
+
+### Added
+
+- [Five standalone ESP32 projects](esphome/assets/projects/2026-11/README.md) with wiring, calibration, automations and dashboard cards for LD6004, VL53L1X, AS7341, APC1 and Vevor DTX.
+- [25 sensor profiles](esphome/assets/templates/2026-11/README.md) with hardware sources, GPIO examples and verification steps.
+
+### Fixed
+
+- Check bus levels independently of supply voltage. Keep unverified supply data explicit and recognize the MT6701 reserved address when checking I2C buses.
+
 ## [1.22.0] - 2026-12-14
 
 ### Added

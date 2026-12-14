@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schemas/component-profile.schema.json",
+  "schema_version": "1.2",
+  "component_id": "dfrobot-sen0465",
+  "display_name": "DFRobot SEN0465 oxygen module",
+  "type": "air_sensor",
+  "category": "air-quality",
+  "protocol": "i2c",
+  "last_verified": "2026-12-14",
+  "pin_requirements": {
+    "count": 2,
+    "type": "sda_scl",
+    "adc_required": false,
+    "strapping_pin_ok": false
+  },
+  "power": {
+    "voltage_min": 3.3,
+    "voltage_max": 5.0,
+    "tolerates_5v": true
+  },
+  "i2c": {
+    "default_addresses": [
+      "0x77"
+    ]
+  },
+  "limitations": {
+    "hardware": "Select I2C mode. A0=1 and A1=1 select the default 0x77. The example uses A0=1 and A1=0 for 0x76. Only SEN0465 is covered. No safety applications."
+  },
+  "calibration": {
+    "check": "Follow the oxygen module calibration procedure. Never reuse another gas model."
+  },
+  "esphome": {
+    "platform": "dfrobot_sen0465_i2c",
+    "min_version": "2026.11.0",
+    "config_template": "esphome/assets/templates/2026-11/dfrobot_sen0465.yaml",
+    "example_gpio": [
+      21,
+      22
+    ],
+    "guide": "https://esphome.io/components/sensor/dfrobot_sen0465/",
+    "driver": "https://github.com/esphome/esphome/tree/2026.11.3/esphome/components/dfrobot_sen0465_i2c"
+  },
+  "hardware_reference": "https://wiki.dfrobot.com/sen0465",
+  "sourcing": {
+    "lcsc": "TBD"
+  }
+}

@@ -7,6 +7,9 @@
     "schema_version", "component_id", "display_name", "type", "category",
     "protocol", "pin_requirements", "power", "esphome"
   ],
+  "if": {"properties": {"protocol": {"const": "ble"}}},
+  "then": {"properties": {"pin_requirements": {"properties": {"count": {"const": 0}}}}},
+  "else": {"properties": {"pin_requirements": {"properties": {"count": {"minimum": 1}}}}},
   "properties": {
     "schema_version": {"type": "string", "pattern": "^\\d+\\.\\d+(\\.\\d+)?$"},
     "component_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
@@ -15,7 +18,17 @@
     "category": {"type": "string"},
     "protocol": {
       "enum": ["i2c", "spi", "single_wire_digital", "uart", "onewire",
-               "analog", "digital_io", "i2s", "pwm"]
+               "analog", "digital_io", "i2s", "pwm", "ble"]
+    },
+    "hardware_reference": {"type": "string", "format": "uri"},
+    "uart": {
+      "type": "object",
+      "properties": {
+        "baud_rate": {"type": "integer", "minimum": 1},
+        "data_bits": {"type": "integer"},
+        "stop_bits": {"type": "integer"},
+        "parity": {"enum": ["NONE", "ODD", "EVEN"]}
+      }
     },
     "variants": {
       "type": "object",
@@ -48,7 +61,7 @@
       "type": "object",
       "required": ["count", "type"],
       "properties": {
-        "count": {"type": "integer", "minimum": 1},
+        "count": {"type": "integer", "minimum": 0},
         "type": {"type": "string"},
         "must_use_default_i2c_pins": {"type": "boolean"},
         "adc_required": {"type": "boolean"},
@@ -67,8 +80,13 @@
     },
     "power": {
       "type": "object",
-      "required": ["voltage_min", "voltage_max"],
+      "if": {"required": ["status"]},
+      "then": {"not": {"anyOf": [{"required": ["voltage_min"]}, {"required": ["voltage_max"]}]}},
+      "else": {"required": ["voltage_min", "voltage_max"]},
       "properties": {
+        "status": {"enum": ["independent", "unverified"]},
+        "logic_level_v": {"type": "number", "exclusiveMinimum": 0},
+        "allowed_voltages": {"type": "array", "items": {"type": "number"}, "minItems": 1},
         "voltage_min": {"type": "number"},
         "voltage_max": {"type": "number"},
         "tolerates_5v": {"type": "boolean"},
@@ -91,7 +109,10 @@
       "properties": {
         "platform": {"type": "string"},
         "min_version": {"type": "string"},
-        "config_template": {"type": "string"}
+        "config_template": {"type": "string"},
+        "example_gpio": {"type": "array", "items": {"type": "integer"}, "uniqueItems": true},
+        "guide": {"type": "string", "format": "uri"},
+        "driver": {"type": "string", "format": "uri"}
       }
     },
     "datasheet_url": {"type": "string", "format": "uri"},

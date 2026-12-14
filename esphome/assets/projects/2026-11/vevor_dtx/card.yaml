@@ -1,0 +1,13 @@
+type: vertical-stack
+cards:
+  - type: entities
+    title: Garden weather
+    show_header_toggle: false
+    entities:
+      - sensor.garden_wind
+      - sensor.garden_temperature
+      - sensor.garden_humidity
+  - type: history-graph
+    hours_to_show: 24
+    entities:
+      - sensor.garden_wind

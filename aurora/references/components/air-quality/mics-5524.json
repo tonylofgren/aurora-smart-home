@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schemas/component-profile.schema.json",
+  "schema_version": "1.2",
+  "component_id": "mics-5524",
+  "display_name": "DFRobot SEN0440 MiCS-5524",
+  "type": "air_sensor",
+  "category": "air-quality",
+  "protocol": "analog",
+  "last_verified": "2026-12-14",
+  "pin_requirements": {
+    "count": 1,
+    "type": "adc",
+    "adc_required": true,
+    "strapping_pin_ok": false
+  },
+  "power": {
+    "voltage_min": 5.0,
+    "voltage_max": 5.0,
+    "tolerates_5v": true
+  },
+  "limitations": {
+    "hardware": "AO can reach 5 V. The example assumes a verified 3:1 divider. Check ADC input limits and heater requirements. No safety applications."
+  },
+  "calibration": {
+    "check": "Boot in clean air for the full calibration. Treat gas estimates as cross-sensitive."
+  },
+  "esphome": {
+    "platform": "mics_5524",
+    "min_version": "2026.11.0",
+    "config_template": "esphome/assets/templates/2026-11/mics_5524.yaml",
+    "example_gpio": [
+      34
+    ],
+    "guide": "https://esphome.io/components/sensor/mics_5524/",
+    "driver": "https://github.com/esphome/esphome/tree/2026.11.3/esphome/components/mics_5524"
+  },
+  "hardware_reference": "https://wiki.dfrobot.com/sen0440/",
+  "sourcing": {
+    "lcsc": "TBD"
+  }
+}

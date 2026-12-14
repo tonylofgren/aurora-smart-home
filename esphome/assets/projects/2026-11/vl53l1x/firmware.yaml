@@ -1,0 +1,52 @@
+substitutions:
+  # Measure both distances in metres before enabling level notifications.
+  empty_m: "0.0"
+  full_m: "0.0"
+
+esphome:
+  name: aurora-vl53l1x
+  min_version: 2026.11.3
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+api:
+  encryption:
+    key: !secret api_key
+
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+
+sensor:
+  - platform: vl53l1x
+    id: headroom
+    name: Bin headroom
+    update_interval: 2s
+    filters:
+      - median:
+          window_size: 5
+          send_every: 1
+          send_first_at: 1
+      - timeout: 15s
+
+  - platform: template
+    name: Bin fill
+    unit_of_measurement: "%"
+    state_class: measurement
+    accuracy_decimals: 0
+    update_interval: 5s
+    lambda: |-
+      const float empty = ${empty_m};
+      const float full = ${full_m};
+      const float distance = id(headroom).state;
+      if (!(empty > full && full > 0 && distance > 0 && std::isfinite(distance))) return NAN;
+      return clamp(100.0f * (empty - distance) / (empty - full), 0.0f, 100.0f);

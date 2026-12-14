@@ -1,0 +1,14 @@
+alias: Aurora Storage bin
+mode: single
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.bin_fill
+    above: 85
+    for:
+      minutes: 2
+actions:
+  - action: persistent_notification.create
+    data:
+      notification_id: aurora_vl53l1x
+      title: "Storage bin"
+      message: "Check the bin. Fill has stayed above 85% for two minutes."

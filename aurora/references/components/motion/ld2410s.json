@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schemas/component-profile.schema.json",
+  "schema_version": "1.2",
+  "component_id": "ld2410s",
+  "display_name": "HLK-LD2410S",
+  "type": "motion_sensor",
+  "category": "motion",
+  "protocol": "uart",
+  "last_verified": "2026-12-14",
+  "pin_requirements": {
+    "count": 2,
+    "type": "uart_tx_rx",
+    "adc_required": false,
+    "strapping_pin_ok": false
+  },
+  "power": {
+    "voltage_min": 3.0,
+    "voltage_max": 3.6,
+    "tolerates_5v": false
+  },
+  "uart": {
+    "baud_rate": 115200,
+    "data_bits": 8,
+    "parity": "NONE",
+    "stop_bits": 1
+  },
+  "limitations": {
+    "hardware": "Use J2 OT1 for sensor TX. Do not substitute LD2410 wiring."
+  },
+  "calibration": {
+    "check": "Compare still presence with an empty chair."
+  },
+  "esphome": {
+    "platform": "ld2410s",
+    "min_version": "2026.11.0",
+    "config_template": "esphome/assets/templates/2026-11/ld2410s.yaml",
+    "example_gpio": [
+      17,
+      16
+    ],
+    "guide": "https://esphome.io/components/sensor/ld2410s/",
+    "driver": "https://github.com/esphome/esphome/tree/2026.11.3/esphome/components/ld2410s"
+  },
+  "hardware_reference": "https://h.hlktech.com/download/HLK-LD2410S-24G/1/HLK-LD2410S-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.04%20%20.pdf",
+  "sourcing": {
+    "lcsc": "TBD"
+  }
+}

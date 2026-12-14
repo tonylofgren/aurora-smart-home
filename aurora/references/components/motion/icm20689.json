@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schemas/component-profile.schema.json",
+  "schema_version": "1.2",
+  "component_id": "icm20689",
+  "display_name": "TDK ICM-20689",
+  "type": "motion_sensor",
+  "category": "motion",
+  "protocol": "spi",
+  "last_verified": "2026-12-14",
+  "pin_requirements": {
+    "count": 4,
+    "type": "clk_mosi_miso_cs",
+    "adc_required": false,
+    "strapping_pin_ok": false
+  },
+  "power": {
+    "voltage_min": 1.71,
+    "voltage_max": 3.45,
+    "tolerates_5v": false
+  },
+  "limitations": {
+    "hardware": "Check VDDIO separately and allocate a dedicated chip select."
+  },
+  "calibration": {
+    "check": "Record static offset before comparing axis orientation."
+  },
+  "esphome": {
+    "platform": "icm20689",
+    "min_version": "2026.11.0",
+    "config_template": "esphome/assets/templates/2026-11/icm20689.yaml",
+    "example_gpio": [
+      18,
+      23,
+      19,
+      27
+    ],
+    "guide": "https://esphome.io/components/sensor/icm20689/",
+    "driver": "https://github.com/esphome/esphome/tree/2026.11.3/esphome/components/icm20689"
+  },
+  "hardware_reference": "https://product.tdk.com/system/files/dam/doc/product/sensor/mortion-inertial/imu/data_sheet/ds-000143-icm-20689-datasheet.pdf",
+  "sourcing": {
+    "lcsc": "TBD"
+  }
+}

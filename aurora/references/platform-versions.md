@@ -54,7 +54,7 @@ Route to River. Check Node.js 22.9+ before suggesting 5.x. Keep the Link Call no
 
 ## ESPHome 2026.11.3
 
-Route to Volt. Start sensor requests with [25 sensor projects](../../esphome/assets/templates/2026-11/README.md). Check ESP-IDF pins, sub-device relations and per-channel I2C clocks. See [November guidance](../../esphome/references/release-2026-11.md).
+Route to Volt. Use [standalone builds](../../esphome/assets/projects/2026-11/README.md) for end-to-end examples. Start sensor requests with [25 sensor projects](../../esphome/assets/templates/2026-11/README.md). Check ESP-IDF pins, sub-device relations and per-channel I2C clocks. See [November guidance](../../esphome/references/release-2026-11.md).
 
 ## ESPHome 2026.10 (released 2026-10-21)
 

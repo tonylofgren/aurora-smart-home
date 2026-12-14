@@ -1,0 +1,14 @@
+alias: Aurora Kitchen air
+mode: single
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.kitchen_fine_particles
+    above: 25
+    for:
+      minutes: 5
+actions:
+  - action: persistent_notification.create
+    data:
+      notification_id: aurora_apc1
+      title: "Kitchen air"
+      message: "Kitchen PM2.5 has stayed above the example threshold. Check the trend and extractor."

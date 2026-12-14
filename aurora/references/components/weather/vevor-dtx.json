@@ -1,0 +1,39 @@
+{
+  "$schema": "../../schemas/component-profile.schema.json",
+  "schema_version": "1.2",
+  "component_id": "vevor-dtx",
+  "display_name": "Vevor 7-in-1 console DTX",
+  "type": "weather_receiver",
+  "category": "weather",
+  "protocol": "digital_io",
+  "last_verified": "2026-12-14",
+  "pin_requirements": {
+    "count": 1,
+    "type": "receiver_input",
+    "adc_required": false,
+    "strapping_pin_ok": false
+  },
+  "power": {
+    "status": "independent"
+  },
+  "limitations": {
+    "hardware": "Receiver has its own supply. Use only an accessible, verified 3.3 V DTX output with common ground. Never connect 5 V directly."
+  },
+  "calibration": {
+    "check": "Compare with the console, identify station_id and check missing packet behavior."
+  },
+  "esphome": {
+    "platform": "vevor_dtx",
+    "min_version": "2026.11.0",
+    "config_template": "esphome/assets/templates/2026-11/vevor_dtx.yaml",
+    "example_gpio": [
+      27
+    ],
+    "guide": "https://esphome.io/components/vevor_dtx/",
+    "driver": "https://github.com/esphome/esphome/tree/2026.11.3/esphome/components/vevor_dtx"
+  },
+  "hardware_reference": "https://esphome.io/components/vevor_dtx/",
+  "sourcing": {
+    "lcsc": "TBD"
+  }
+}
