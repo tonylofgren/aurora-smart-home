@@ -1,0 +1,13 @@
+spi:
+  clk_pin: GPIO18
+  mosi_pin: GPIO23
+  miso_pin: GPIO19
+
+motion:
+  - platform: icm20689
+    cs_pin: GPIO27
+
+sensor:
+  - platform: motion
+    type: acceleration_z
+    name: Platform Z

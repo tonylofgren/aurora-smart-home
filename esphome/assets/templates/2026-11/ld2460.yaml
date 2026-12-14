@@ -1,0 +1,11 @@
+uart:
+  tx_pin: GPIO17
+  rx_pin: GPIO16
+  baud_rate: 115200
+
+ld2460:
+
+sensor:
+  - platform: ld2460
+    target_count:
+      name: Studio target count

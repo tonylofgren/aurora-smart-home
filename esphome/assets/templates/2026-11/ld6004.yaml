@@ -1,0 +1,11 @@
+uart:
+  tx_pin: GPIO17
+  rx_pin: GPIO16
+  baud_rate: 115200
+
+ld6004:
+
+binary_sensor:
+  - platform: ld6004
+    target:
+      name: Reading chair occupied

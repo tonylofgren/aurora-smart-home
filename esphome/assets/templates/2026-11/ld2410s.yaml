@@ -1,0 +1,11 @@
+uart:
+  tx_pin: GPIO17
+  rx_pin: GPIO16
+  baud_rate: 115200
+
+ld2410s:
+
+binary_sensor:
+  - platform: ld2410s
+    has_target:
+      name: Reading chair occupied

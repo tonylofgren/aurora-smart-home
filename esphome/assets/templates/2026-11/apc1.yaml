@@ -1,0 +1,9 @@
+uart:
+  tx_pin: GPIO17
+  rx_pin: GPIO16
+  baud_rate: 9600
+
+sensor:
+  - platform: apc1
+    pm_2_5:
+      name: Kitchen PM2.5

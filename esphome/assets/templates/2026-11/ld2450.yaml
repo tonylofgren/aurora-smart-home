@@ -1,0 +1,18 @@
+uart:
+  tx_pin: GPIO17
+  rx_pin: GPIO16
+  baud_rate: 256000
+
+ld2450:
+
+text:
+  - platform: ld2450
+    polygon_zones:
+      - id: desk_boundary
+        name: Desk polygon
+
+binary_sensor:
+  - platform: ld2450
+    polygon_zones:
+      - polygon_zone_id: desk_boundary
+        name: Desk occupied

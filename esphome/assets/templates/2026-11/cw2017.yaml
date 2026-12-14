@@ -1,0 +1,11 @@
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+
+sensor:
+  - platform: cw2017
+    battery_profile: !include cell-profile.yaml
+    battery_level:
+      name: Pack charge
+    battery_voltage:
+      name: Pack voltage

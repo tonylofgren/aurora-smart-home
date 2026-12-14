@@ -1,0 +1,9 @@
+esp32_ble_tracker:
+
+sensor:
+  - platform: aranet
+    mac_address: "02:00:00:00:00:01"
+    co2:
+      name: Office carbon dioxide
+    temperature:
+      name: Office temperature

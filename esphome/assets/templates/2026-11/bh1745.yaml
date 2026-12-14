@@ -1,0 +1,14 @@
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+
+bh1745:
+
+sensor:
+  - platform: bh1745
+    red_channel:
+      name: Swatch red
+    green_channel:
+      name: Swatch green
+    blue_channel:
+      name: Swatch blue

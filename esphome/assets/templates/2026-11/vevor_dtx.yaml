@@ -1,0 +1,15 @@
+remote_receiver:
+  id: weather_input
+  pin: GPIO27
+  filter: 20us
+  idle: 3ms
+
+vevor_dtx:
+  receiver_id: weather_input
+
+sensor:
+  - platform: vevor_dtx
+    temperature:
+      name: Garden temperature
+    wind_speed:
+      name: Garden wind

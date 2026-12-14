@@ -8,6 +8,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.22.0] - 2026-12-14
+
+### Added
+
+Explore [25 ESPHome sensor packages and project ideas](esphome/assets/templates/2026-11/README.md). Each includes a first check and links to the official guide and driver code for ESPHome 2026.11.3.
+
+- Measure [storage bin fill with VL53L1X](esphome/assets/templates/2026-11/vl53l1x.yaml).
+- Separate a desk from a walkway with [LD2450 polygon zones](esphome/assets/templates/2026-11/ld2450.yaml).
+- Compare plant shelf lighting with [AS7341 illuminance and PPFD](esphome/assets/templates/2026-11/as734x.yaml).
+
+### Fixed
+
+- Split the VL53L1X reference from the older VL53L0X configuration.
+
 ## [1.21.0] - 2026-12-14
 
 ### Added

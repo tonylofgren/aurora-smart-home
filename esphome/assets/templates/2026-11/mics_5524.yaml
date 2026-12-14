@@ -1,0 +1,12 @@
+# Requires a verified 3:1 voltage divider between module AO and GPIO34.
+
+sensor:
+  - platform: mics_5524
+    pin: GPIO34
+    voltage_multiplier: 3.0
+    # Keep in clean air throughout boot calibration.
+    calibration: {}
+    ratio_sensor:
+      name: Workshop gas ratio
+    ethanol:
+      name: Bench ethanol estimate

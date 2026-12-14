@@ -20,7 +20,7 @@ instead of code that fails silently.
 [![Home Assistant](https://img.shields.io/badge/Home_Assistant-2026.12.2-41BDF5.svg)](https://www.home-assistant.io/)
 [![ESPHome](https://img.shields.io/badge/ESPHome-2026.11.3-000000.svg)](https://esphome.io/)
 [![Node-RED](https://img.shields.io/badge/Node--RED-5.0.10-8F0000.svg)](https://nodered.org/)
-[![Version](https://img.shields.io/badge/Version-v1.21.0-success.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-v1.22.0-success.svg)](CHANGELOG.md)
 [![Validated](https://img.shields.io/badge/Validated-against_datasheets-success.svg)](aurora/references/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Support Nabu Casa](https://img.shields.io/badge/Support_HA-Nabu_Casa-3b8cd3.svg)](https://www.nabucasa.com)
@@ -109,17 +109,25 @@ Home Assistant automation, Python, or a Node-RED flow.
 
 ---
 
+## [Aurora v1.22.0](https://github.com/tonylofgren/aurora-smart-home/releases/tag/v1.22.0) · December 14, 2026
+
+Explore [25 ESPHome sensor packages and project ideas](esphome/assets/templates/2026-11/README.md). Each includes a first check and links to the official guide and driver code for ESPHome 2026.11.3.
+
+- Measure [storage bin fill with VL53L1X](esphome/assets/templates/2026-11/vl53l1x.yaml).
+- Separate a desk from a walkway with [LD2450 polygon zones](esphome/assets/templates/2026-11/ld2450.yaml).
+- Compare plant shelf lighting with [AS7341 illuminance and PPFD](esphome/assets/templates/2026-11/as734x.yaml).
+
+[See all releases and earlier examples](CHANGELOG.md)
+
+<details>
+<summary><strong>Previous release notes</strong> (v1.9.2 - v1.21.0)</summary>
+
 ## [Aurora v1.21.0](https://github.com/tonylofgren/aurora-smart-home/releases/tag/v1.21.0) · December 14, 2026
 
 - **Codex and Claude Code** — [Set up CLI or desktop](#quick-start) and start Aurora from your own project directory.
 - **Home Assistant 2026.12.2** — [Double-press a remote to turn off a room’s lights](home-assistant/references/release-2026-12.md) while leaving the night light alone.
 - **ESPHome 2026.11.3** — [Run two sensors at different I2C speeds](esphome/references/release-2026-11.md) on one TCA9548A and check your ESP-IDF version before upgrading.
 - **Node-RED 5.0.10** — [Import a temperature conversion flow](node-red/templates/linkcall/README.md) that calls a reusable branch from a Function node.
-
-[See all releases and earlier examples](CHANGELOG.md)
-
-<details>
-<summary><strong>Previous release notes</strong> (v1.9.2 - v1.20.0)</summary>
 
 ## Aurora v1.20.0
 

@@ -2,6 +2,10 @@
 
 The [November release](https://esphome.io/blog/2026/11/18/esphome-2026-11/) reduces RAM use, generates C++ control flow for automations and adds UDP fallback for unreliable OTA transfers. [2026.11.3](https://github.com/esphome/esphome/releases/tag/2026.11.3) updates the Docker image to Device Builder 1.28.2 for the orjson security fix. Refresh the image even if your device YAML is unchanged.
 
+## Sensor projects
+
+Choose from [25 sensor packages and project ideas](../assets/templates/2026-11/README.md). Each entry links to the official guide and tagged driver source.
+
 ## Before rebuilding
 
 - Check pinned ESP-IDF versions. ESP32 needs at least 5.1 and ESP32 OpenThread needs at least 5.5.5.

@@ -1,0 +1,10 @@
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+
+mt6701_i2c:
+
+sensor:
+  - platform: mt6701
+    name: Dial angle
+    update_interval: 250ms

@@ -1,0 +1,11 @@
+uart:
+  tx_pin: GPIO17
+  rx_pin: GPIO16
+  baud_rate: 9600
+
+dfrobot_sen0609:
+
+binary_sensor:
+  - platform: dfrobot_sen0609
+    has_target:
+      name: Reading chair occupied

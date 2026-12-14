@@ -1,0 +1,10 @@
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+
+sensor:
+  - platform: bq27220
+    voltage:
+      name: Pack voltage
+    battery_level:
+      name: Pack charge

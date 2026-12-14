@@ -1,0 +1,9 @@
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+
+ds3231:
+
+sensor:
+  - platform: ds3231
+    name: Clock chip temperature

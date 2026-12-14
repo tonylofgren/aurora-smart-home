@@ -1,0 +1,8 @@
+one_wire:
+  - platform: gpio
+    pin: GPIO27
+
+sensor:
+  - platform: max31888
+    name: Probe temperature
+    index: 0

@@ -812,7 +812,11 @@ sensor:
       - filter_out: nan
 ```
 
-### VL53L0X / VL53L1X (I2C Laser)
+### VL53L1X (I2C)
+
+Use the [dedicated VL53L1X package](../assets/templates/2026-11/vl53l1x.yaml) with ESPHome 2026.11+. See [sensor projects](../assets/templates/2026-11/README.md) for the bin fill calculation and setup.
+
+### VL53L0X (I2C Laser)
 Time-of-flight distance sensor.
 
 ```yaml
@@ -822,8 +826,6 @@ sensor:
     name: "Distance"
     update_interval: 500ms
     long_range: true
-    # For VL53L1X:
-    # timing_budget: 200ms  # Accuracy vs speed
 ```
 
 ### LD2410 (mmWave Radar Presence)

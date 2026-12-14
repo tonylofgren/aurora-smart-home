@@ -217,6 +217,7 @@ When the user mentions a specific ESPHome version, is upgrading, or asks "what's
 
 | Version | Reference File |
 |---------|---------------|
+| Sensor projects for ESPHome 2026.11.3, including radar, spectral light, air quality, motion and battery gauges | [25 packages and project ideas](assets/templates/2026-11/README.md) |
 | ESPHome 2026.11.3, ESP-IDF minimums, sub-device migration and per-channel TCA9548A frequencies | [November guide](references/release-2026-11.md) |
 | ESPHome 2026.10.0 (October 2026): native ESP8266 builds, compressed OTA, explicit OTA migration fallback, light restore_state, Sendspin protocol upgrade, USB/TCP bridges, CSI motion, STCC4 and persistent sensors | `references/release-2026-10.md` |
 | ESPHome 2026.9.0 / 2026.9.1 (September 2026): encrypted OTA, Modbus renames, template climate, Tuya water heater, new sensors and headless display snapshots | `references/release-2026-9.md` |
@@ -239,7 +240,7 @@ When the user mentions a specific ESPHome version, is upgrading, or asks "what's
 
 Located in `assets/templates/` - starter configs for common use cases.
 
-For components added since Aurora v1.19.0, start with
+For September and October 2026 components, start with
 [`references/new-components-2026-9-10.md`](references/new-components-2026-9-10.md).
 It maps every new September/October component and additional public platforms to official
 references and [`assets/templates/2026-10/`](assets/templates/2026-10/README.md) examples.
