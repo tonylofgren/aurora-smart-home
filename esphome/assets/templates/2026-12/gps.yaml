@@ -1,0 +1,10 @@
+uart:
+  rx_pin: GPIO16
+  baud_rate: 9600
+
+gps:
+  field_age: true
+  millisecond: true
+  geoid_separation: true
+  satellites:
+    name: Satellites

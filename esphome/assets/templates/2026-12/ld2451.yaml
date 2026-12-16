@@ -1,0 +1,19 @@
+uart:
+  rx_pin: GPIO16
+  baud_rate: 115200
+
+ld2451:
+
+sensor:
+  - platform: ld2451
+    target_count:
+      name: Vehicle count
+    target_1:
+      angle:
+        name: Vehicle angle
+      speed:
+        name: Vehicle speed
+      distance:
+        name: Vehicle range
+      snr:
+        name: Radar SNR

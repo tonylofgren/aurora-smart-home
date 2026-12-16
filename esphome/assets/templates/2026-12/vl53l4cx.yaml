@@ -1,0 +1,9 @@
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+  frequency: 400kHz
+
+sensor:
+  - platform: vl53l4cx
+    name: Nearest parcel
+    target: nearest

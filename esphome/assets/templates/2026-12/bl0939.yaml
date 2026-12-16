@@ -1,0 +1,10 @@
+uart:
+  rx_pin: GPIO16
+  tx_pin: GPIO17
+  baud_rate: 4800
+
+sensor:
+  - platform: bl0939
+    anti_creep_threshold: 1
+    active_power_1:
+      name: Channel one power

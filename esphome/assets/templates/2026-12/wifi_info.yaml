@@ -1,0 +1,4 @@
+sensor:
+  - platform: wifi_info
+    channel:
+      name: Access point channel

@@ -217,6 +217,8 @@ When the user mentions a specific ESPHome version, is upgrading, or asks "what's
 
 | Version | Reference File |
 |---------|---------------|
+| ESPHome 2026.12.0, ESP-IDF 5.4.3 minimum, preferences rollback, new components and breaking changes | [December guide](references/release-2026-12.md) |
+| GY-39, derivative, VL6180X, VL53L4CX, LD2451, ADS131M0x, PMIC telemetry and radio noise | [24 December examples](assets/templates/2026-12/README.md) |
 | Standalone firmware with calibration, wiring, Home Assistant automation and dashboard | [Five ESP32 projects](assets/projects/2026-11/README.md) |
 | Sensor projects for ESPHome 2026.11.3, including radar, spectral light, air quality, motion and battery gauges | [25 packages and project ideas](assets/templates/2026-11/README.md) |
 | ESPHome 2026.11.3, ESP-IDF minimums, sub-device migration and per-channel TCA9548A frequencies | [November guide](references/release-2026-11.md) |

@@ -52,6 +52,10 @@ Route to River. Check Node.js 22.9+ before suggesting 5.x. Keep the Link Call no
 - **New integrations** — UniFi Access, WiiM, Solarman, TRMNL (e-paper display). → Route to **Grid** (UniFi), **Ada** (others)
 - **Backup upload progress** — Per-location upload percentage visible. → Route to **Forge**
 
+## ESPHome 2026.12.0
+
+Route to Volt. Review the [December migration guide](../../esphome/references/release-2026-12.md) before downgrading ESP32 preferences or pinning ESP-IDF. Use the [24 bench examples](../../esphome/assets/templates/2026-12/README.md) for sensor and diagnostics requests.
+
 ## ESPHome 2026.11.3
 
 Route to Volt. Use [standalone builds](../../esphome/assets/projects/2026-11/README.md) for end-to-end examples. Start sensor requests with [25 sensor projects](../../esphome/assets/templates/2026-11/README.md). Check ESP-IDF pins, sub-device relations and per-channel I2C clocks. See [November guidance](../../esphome/references/release-2026-11.md).

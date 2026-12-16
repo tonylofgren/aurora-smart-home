@@ -1,0 +1,19 @@
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+
+sensor:
+  - platform: sen6x
+    type: SEN66
+    id: room_air
+    co2:
+      name: Room CO2
+
+script:
+  - id: calibrate_co2
+    parameters:
+      reference_ppm: float
+    then:
+      - sen6x.perform_forced_co2_recalibration:
+          id: room_air
+          value: !lambda return reference_ppm;

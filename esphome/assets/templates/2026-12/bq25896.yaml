@@ -1,0 +1,14 @@
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+
+sy6970:
+  charge_enabled: false
+  enable_adc: true
+
+sensor:
+  - platform: sy6970
+    system_voltage:
+      name: System rail
+    vbus_voltage:
+      name: USB input

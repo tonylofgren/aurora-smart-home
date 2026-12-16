@@ -1,0 +1,14 @@
+spi:
+  clk_pin: GPIO18
+  miso_pin: GPIO19
+  mosi_pin: GPIO23
+
+ads131m0x:
+  model: ADS131M02
+  drdy_pin: GPIO27
+  cs_pin: GPIO25
+
+sensor:
+  - platform: ads131m0x
+    channel: 0
+    name: Channel zero RMS

@@ -1,0 +1,14 @@
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+
+# Supply panel_vcom from the panel label before validation.
+tps65185:
+  wakeup_pin: GPIO25
+  pwrup_pin: GPIO26
+  vcom_ctrl_pin: GPIO27
+  vcom: ${panel_vcom}
+
+sensor:
+  - platform: tps65185
+    name: Panel temperature

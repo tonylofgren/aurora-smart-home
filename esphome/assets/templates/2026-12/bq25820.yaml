@@ -1,0 +1,20 @@
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+
+# Bench only. This driver writes charger settings at startup.
+bq25820:
+  charge_enabled: false
+
+sensor:
+  - platform: bq25820
+    vbat:
+      name: Pack voltage
+    vsys:
+      name: System voltage
+    vac:
+      name: Input voltage
+    ibat:
+      name: Battery current
+    iac:
+      name: Input current

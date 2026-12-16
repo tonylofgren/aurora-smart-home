@@ -1,0 +1,12 @@
+tinyusb:
+
+tinyusb_keyboard:
+
+binary_sensor:
+  - platform: tinyusb_keyboard
+    capslock:
+      name: Caps lock
+    numlock:
+      name: Num lock
+    scrolllock:
+      name: Scroll lock

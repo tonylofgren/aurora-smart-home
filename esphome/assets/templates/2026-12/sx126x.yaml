@@ -1,0 +1,19 @@
+spi:
+  clk_pin: GPIO18
+  miso_pin: GPIO19
+  mosi_pin: GPIO23
+
+sx126x:
+  frequency: 868MHz
+  modulation: LORA
+  rst_pin: GPIO27
+  cs_pin: GPIO25
+  hw_version: sx1262
+  dio1_pin: GPIO26
+  busy_pin: GPIO32
+  rf_switch: true
+
+sensor:
+  - platform: sx126x
+    noise_floor:
+      name: Channel noise

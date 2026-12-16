@@ -1,0 +1,27 @@
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+
+sensor:
+  - platform: bmp3xx_i2c
+    data_rate: 25Hz
+    temperature:
+      name: Pressure board temperature
+      id: temp_a
+    pressure:
+      name: Lab pressure
+  - platform: scd4x
+    automatic_self_calibration_target: 420
+    temperature:
+      name: CO2 board temperature
+      id: temp_b
+    co2:
+      name: Lab CO2
+  - platform: combination
+    type: weighted_mean
+    name: Lab temperature
+    sources:
+      - source: temp_a
+        weight: 2
+      - source: temp_b
+        weight: 1

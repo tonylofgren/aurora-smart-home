@@ -1,0 +1,19 @@
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+
+sensor:
+  - platform: ina226
+    id: rail
+    bus_voltage:
+      name: Bench voltage
+    alert:
+      function: bus_over
+      limit: 3.5V
+      latch: true
+
+button:
+  - platform: template
+    name: Clear rail alert
+    on_press:
+      - ina226.clear_alert: rail

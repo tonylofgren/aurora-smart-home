@@ -1,0 +1,17 @@
+uart:
+  rx_pin: GPIO16
+  tx_pin: GPIO17
+  baud_rate: 9600
+
+sensor:
+  - platform: senseair
+    id: air_meter
+    co2:
+      name: Room CO2
+
+script:
+  - id: configure_abc
+    then:
+      - senseair.abc_set_period:
+          id: air_meter
+          hours: 168

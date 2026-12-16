@@ -1,0 +1,11 @@
+esp32_ble_tracker:
+
+sensor:
+  - platform: bthome_mithermometer
+    mac_address: !secret thermometer_mac
+    bindkey: !secret thermometer_bindkey
+    replay_protection: true
+    temperature:
+      name: Cabinet temperature
+    humidity:
+      name: Cabinet humidity

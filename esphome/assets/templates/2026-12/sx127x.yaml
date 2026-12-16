@@ -1,0 +1,17 @@
+spi:
+  clk_pin: GPIO18
+  miso_pin: GPIO19
+  mosi_pin: GPIO23
+
+sx127x:
+  frequency: 868MHz
+  modulation: LORA
+  preamble_size: 8
+  rst_pin: GPIO27
+  cs_pin: GPIO25
+  dio0_pin: GPIO26
+
+sensor:
+  - platform: sx127x
+    noise_floor:
+      name: Channel noise

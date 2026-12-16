@@ -1,0 +1,21 @@
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+
+sensor:
+  - platform: gy39
+    temperature:
+      name: Room temperature
+      id: room_temp
+    illuminance:
+      name: Window light
+    humidity:
+      name: Room humidity
+    pressure:
+      name: Room pressure
+    altitude:
+      name: Estimated altitude
+  - platform: derivative
+    sensor: room_temp
+    time_unit: h
+    name: Heating rate

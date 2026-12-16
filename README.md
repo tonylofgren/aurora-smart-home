@@ -18,7 +18,7 @@ instead of code that fails silently.
 
 [![Claude Code](https://img.shields.io/badge/Claude_Code-Skills-7c3aed.svg)](https://docs.anthropic.com/en/docs/claude-code)
 [![Home Assistant](https://img.shields.io/badge/Home_Assistant-2026.12.2-41BDF5.svg)](https://www.home-assistant.io/)
-[![ESPHome](https://img.shields.io/badge/ESPHome-2026.11.3-000000.svg)](https://esphome.io/)
+[![ESPHome](https://img.shields.io/badge/ESPHome-2026.12.0-000000.svg)](https://esphome.io/)
 [![Node-RED](https://img.shields.io/badge/Node--RED-5.0.10-8F0000.svg)](https://nodered.org/)
 [![Version](https://img.shields.io/badge/Version-v1.22.1-success.svg)](CHANGELOG.md)
 [![Validated](https://img.shields.io/badge/Validated-against_datasheets-success.svg)](aurora/references/)
@@ -152,6 +152,7 @@ Explore [25 ESPHome sensor packages and project ideas](esphome/assets/templates/
 
 - **Codex and Claude Code** — [Set up CLI or desktop](#quick-start) and start Aurora from your own project directory.
 - **Home Assistant 2026.12.2** — [Double-press a remote to turn off a room’s lights](home-assistant/references/release-2026-12.md) while leaving the night light alone.
+- **ESPHome 2026.12.0** — [Review December migrations](esphome/references/release-2026-12.md) and try [24 bench examples](esphome/assets/templates/2026-12/README.md) for radar, ranging, environmental sensing, power monitoring and more.
 - **ESPHome 2026.11.3** — [Run two sensors at different I2C speeds](esphome/references/release-2026-11.md) on one TCA9548A and check your ESP-IDF version before upgrading.
 - **Node-RED 5.0.10** — [Import a temperature conversion flow](node-red/templates/linkcall/README.md) that calls a reusable branch from a Function node.
 

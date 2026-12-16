@@ -1,0 +1,19 @@
+uart:
+  rx_pin: GPIO16
+  tx_pin: GPIO17
+  baud_rate: 57600
+
+duco:
+
+text_sensor:
+  - platform: duco
+    version:
+      name: Duco version
+    error:
+      name: Duco error
+    uptime:
+      name: Duco uptime
+    node_type:
+      name: Duco node type
+    node_network_type:
+      name: Duco node network type

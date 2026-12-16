@@ -1,0 +1,11 @@
+api:
+  encryption:
+    key: !secret api_encryption_key
+  on_client_synced:
+    - logger.log: "Client synchronized"
+
+logger:
+
+store_yaml:
+  include_secrets: false
+  allow_unencrypted: false

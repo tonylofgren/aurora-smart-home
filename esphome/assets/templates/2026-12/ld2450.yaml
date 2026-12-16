@@ -1,0 +1,17 @@
+uart:
+  rx_pin: GPIO16
+  tx_pin: GPIO17
+  baud_rate: 256000
+
+ld2450:
+
+text_sensor:
+  - platform: ld2450
+    target_1:
+      xy:
+        name: First target coordinates
+
+button:
+  - platform: ld2450
+    xy_unfiltered:
+      name: Inspect raw coordinates
