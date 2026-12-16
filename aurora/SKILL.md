@@ -251,7 +251,7 @@ If ANY trigger matches: the workflow MUST start with Vera (hazard analysis per `
 
 ## Current Platform Versions
 
-HA 2026.12.2, ESPHome 2026.11.3 and Node-RED 5.0.10. Read `aurora/references/platform-versions.md` for full feature list and routing hints.
+HA 2026.12.2, ESPHome 2026.12.0 and Node-RED 5.0.10. Read `aurora/references/platform-versions.md` for full feature list and routing hints.
 
 ## Step 2.5: Load Specialist Soul (before delegating)
 
