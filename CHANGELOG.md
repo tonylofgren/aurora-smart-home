@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.23.0] - 2026-12-16
+
 ### Added
 
 - [ESPHome 2026.12.0 migration guide](esphome/references/release-2026-12.md) and [24 example packages](esphome/assets/templates/2026-12/README.md) with board requirements and bench checks.

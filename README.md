@@ -20,7 +20,7 @@ instead of code that fails silently.
 [![Home Assistant](https://img.shields.io/badge/Home_Assistant-2026.12.2-41BDF5.svg)](https://www.home-assistant.io/)
 [![ESPHome](https://img.shields.io/badge/ESPHome-2026.12.0-000000.svg)](https://esphome.io/)
 [![Node-RED](https://img.shields.io/badge/Node--RED-5.0.10-8F0000.svg)](https://nodered.org/)
-[![Version](https://img.shields.io/badge/Version-v1.22.1-success.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-v1.23.0-success.svg)](CHANGELOG.md)
 [![Validated](https://img.shields.io/badge/Validated-against_datasheets-success.svg)](aurora/references/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Support Nabu Casa](https://img.shields.io/badge/Support_HA-Nabu_Casa-3b8cd3.svg)](https://www.nabucasa.com)
@@ -108,6 +108,12 @@ configs before any code reaches you, whether the output is ESPHome YAML, a
 Home Assistant automation, Python, or a Node-RED flow.
 
 ---
+
+## [Aurora v1.23.0](https://github.com/tonylofgren/aurora-smart-home/releases/tag/v1.23.0) · December 16, 2026
+
+Explore [24 ESPHome 2026.12.0 examples](esphome/assets/templates/2026-12/README.md) or [download the examples and guide](https://github.com/tonylofgren/aurora-smart-home/releases/download/v1.23.0/aurora-esphome-v1.23.0.zip). Start with [GY-39 heating rate](esphome/assets/templates/2026-12/gy39.yaml), [LD2451 vehicle radar](esphome/assets/templates/2026-12/ld2451.yaml) or [VL53L4CX multi-target ranging](esphome/assets/templates/2026-12/vl53l4cx.yaml).
+
+Read the [migration guide](esphome/references/release-2026-12.md) before upgrading. It covers all 24 breaking changes, including the ESP-IDF 5.4.3 minimum and the risk of losing saved ESP32 preferences on rollback.
 
 ## [Aurora v1.22.1](https://github.com/tonylofgren/aurora-smart-home/releases/tag/v1.22.1) · December 14, 2026
 

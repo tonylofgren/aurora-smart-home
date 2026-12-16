@@ -1,6 +1,6 @@
 {
   "name": "aurora-smart-home",
-  "version": "1.22.1",
+  "version": "1.23.0",
   "description": "Aurora Smart Home - Claude Code and Codex skills for Home Assistant, ESPHome, Node-RED, and IoT product development",
   "owner": {
     "name": "Tony Löfgren"
@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "aurora",
-      "version": "1.22.1",
+      "version": "1.23.0",
       "description": "Aurora Smart Home - skills for Home Assistant, ESPHome, Node-RED, custom integrations, API catalog, and dashboard design",
       "source": "./",
       "skills": [

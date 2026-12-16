@@ -41,7 +41,7 @@ Look at the **user messages** in conversation history (not the skill file conten
 - Do not run any `gh` calls.
 - Respond with a single short line, e.g.:
 
-  > *Aurora v1.22.1 is already loaded.*
+  > *Aurora v1.23.0 is already loaded.*
 
 - Then proceed straight to Step 1 (Parse Intent) using whatever request the user typed alongside `/aurora:aurora`. If the user typed nothing alongside it, ask the opening question once:
 
@@ -63,7 +63,7 @@ Command:
 gh release view --json tagName -R tonylofgren/aurora-smart-home --jq '.tagName'
 ```
 
-- If gh returns a valid version tag (like `v1.7.12`), strip the leading `v` and compare to the installed version `1.22.1`. If the fetched version is semver-greater, output the update notice (see below) BEFORE the banner.
+- If gh returns a valid version tag (like `v1.7.12`), strip the leading `v` and compare to the installed version `1.23.0`. If the fetched version is semver-greater, output the update notice (see below) BEFORE the banner.
 - If gh is missing, fails, returns nothing, or returns something that does not parse as a semver tag, proceed directly to the banner with no output. Never surface "gh not found", "command not found", "no releases found", or any other technical message to the user.
 
 **Semver comparison rule (avoid lexicographic mistakes):** Both versions must be matched against `^\d+\.\d+\.\d+$`, then split on `.` and each segment compared as **integer**, not as string. Lexicographic comparison reports `2.0.10 < 2.0.2` (because `'1' < '2'` at the start of the third segment), which is wrong. Concretely:
@@ -85,23 +85,23 @@ The fallback chain is intentionally one tier. Earlier versions tried WebFetch as
 Update notice (only when gh succeeded and a newer version exists):
 
 ```
-🔔 A newer Aurora is available: v<latest> (you have v1.22.1).
+🔔 A newer Aurora is available: v<latest> (you have v1.23.0).
    Update: claude plugin update aurora@aurora-smart-home
    Then /reload-plugins or restart Claude Code.
 ```
 
-What's new notice (only when gh succeeded AND fetched version == installed version `1.22.1`):
+What's new notice (only when gh succeeded AND fetched version == installed version `1.23.0`):
 
 ```
-✨ Aurora v1.22.1, what's new:
-   • Five ESP32 builds with wiring, calibration, automations and dashboards.
-   • Hardware profiles for all 25 November sensor examples.
-   • Separate supply and signal checks, including APC1 and MT6701 guidance.
+✨ Aurora v1.23.0, what's new:
+   • Try 24 ESPHome 2026.12.0 examples with hardware checks.
+   • Measure heating rate, track vehicles or compare multiple distance targets.
+   • Review 24 breaking changes before upgrading or rolling back firmware.
 ```
 
 **Update this block at every version bump.** Content must be user-facing (no schema fields, test counts, or CI changes). 3 bullets max.
 
-Then output `v1.22.1 (released 2026-12-14)` on its own line, then output the banner:
+Then output `v1.23.0 (released 2026-12-16)` on its own line, then output the banner:
 
 ```
   ┌─────────────────────────────────────────────────────────┐
